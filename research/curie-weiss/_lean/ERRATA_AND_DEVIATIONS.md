@@ -1,0 +1,23 @@
+# Errata, clarifications and formalization deviations
+
+This document records scope and notation clarifications. It does not alter the manuscript statements or introduce a new mathematical hypothesis.
+
+1. **Physical time.** “Jump process” means the continuous-time heat-bath birth–death chain, with one rate-one update clock per spin. It is not the discrete embedded jump chain. A total-rate-one convention changes absolute times by N and must not be substituted in an exact identity.
+2. **Spatial widths.** Near-critical well and saddle widths are uniformly of order `(N delta)^(-1/2)`, rather than N^(-1/2). Shifted-lattice and complete-cell statements retain the actual mesh and boundary cells.
+3. **Two different scales.** The MFPT comparison is governed by N delta^5. The physical-barrier difference has a separate N delta^4 crossover and a finite-size term of order delta/N. The two barriers must not be identified.
+4. **Finite-size cancellation.** The logarithmic physical-barrier expression contains `-log(cosh(beta*s))`. This cancels the corresponding finite-size barrier contribution up to a controlled moving-minimum error. It is not valid to discard that term before comparing mean times.
+5. **Small signals.** Relative accuracy when L->0 does not by itself identify the first normalized discrepancy coefficient. The stronger error/L condition is retained, with the same exponential constant as the uniform estimate. The logarithmic coefficient does not additionally require L->0; the ratio coefficient does.
+6. **Source-exact intermediate statements.** The manuscript's resistance marginal estimate is O(1/N), without an exponential remainder, and its common-envelope lemma concerns F and the pure limiting potential. The corresponding supplementary declarations preserve the sharper rate and all clauses; the finite-N adjusted potential is not used as a replacement. Older valid weaker internal estimates remain valid and unchanged.
+7. **Law statement.** The public generic cross-space-law declaration concludes equality of physical X-path laws. An appendix proof sketch discusses laws jointly with the Brownian driver. The present public law statement must not be advertised as a separate exported full joint-law theorem.
+8. **Integral convention and proof route.** The source predicates use norm convergence of dyadic sums in L². The formalization constructs and compares the actual process under that precise convention. A targeted construction or energy proof need not reproduce an optional general Picard/Doob argument word for word. No generic stochastic-analysis API is claimed merely because the targeted result is proved.
+9. **Source numbering.** The manuscript may be compiled standalone or inserted into a parent document. Stable labels such as `thm:uniform-comparison`, `lem:cw-pair`, and `prop:cw-marginal` are used in correspondence records instead of relying on context-dependent displayed numbering.
+
+The public closeout and fresh release-wide project-source verification have completed with actual receipts and independent review. All 540 source files and all 51 selected public declarations are covered by the delivered build/type/axiom/kernel evidence. These checks do not extend source coverage beyond the qualifications below.
+
+10. **CTMC process API.** The retained public facts include the actual generative law, cadlag paths, exact initial generator and hitting-time expectation. The public admission explicitly does not certify a general physical-time Markov/restart theorem or strong Markov API. Avoid presenting the initial-generator result as that stronger API.
+11. **Semantic verification.** Independent source correspondence is mathematical review, not a kernel-checked translation of the manuscript text. The kernel verifies the exact Lean declarations and their dependencies.
+
+
+## Source-coverage qualification
+
+All six named main results and the 51 selected public declarations have statement-correspondence reviews. This does **not** certify every explanatory assertion of the manuscript. In its Green-representation paragraph (lines119–134), the source discusses E_v tau=u(v) for arbitrary real v in [-1,0]. The actual probabilistic MFPT identities in this release are proved for every prescribed nearest-grid initial state, including ties. Generic-v backward calculus and source existence/uniqueness are proved, but they do not by themselves prove the generic-v expectation identity. That supporting generalization remains outside the completed formal coverage. The approved main comparison and crossover statements are unchanged and covered. Strict positivity belongs to their large-K domain; no arbitrary-initial-value positivity is claimed.

@@ -1,0 +1,1486 @@
+{
+  "title": "Manuscript-to-Lean theorem coverage",
+  "manuscript_sha256": "60a296d10298ee2cb8bda00dd36e59105b99558736a5bb6e73c2b512e51b78e9",
+  "scope": "Source labels and exact domains; genuine stochastic identities are distinct from deterministic Green comparison.",
+  "environment": {
+    "Lean": "4.36.0",
+    "Mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "counts": {
+    "named_manuscript_results": 6,
+    "mathematical_claim_groups": 46,
+    "legacy_Hybrid_public_theorems": 23,
+    "new_public_interfaces": 24,
+    "new_public_theorems": 23,
+    "new_public_definitions": 1,
+    "retained_CTMC_public_theorems": 4,
+    "selected_public_roots": 51,
+    "selected_public_theorems": 50,
+    "selected_public_definitions": 1,
+    "selected_mathematical_sources": 537,
+    "selected_examples": 3,
+    "selected_source_files": 540
+  },
+  "named_results": [
+    {
+      "label": "thm:uniform-comparison",
+      "source_lines": [
+        75,
+        88
+      ],
+      "statement_LaTeX": "\\begin{theorem}[Uniform comparison]\\label{thm:uniform-comparison}\n  There are numerical constants $C,c,K_0>0$ such that throughout the\n  stated range with $K\\ge K_0$, for every allowed $i$, both means are\n  positive and finite and\n  \\[\n  \\left|\\log(T_J/T_D)-ND_\\infty(\\delta)+\\beta B_\\delta\\right|\n  \\le C(N^{-1}+e^{-cK}).\n  \\]\n  Uniformly for $0<\\delta\\le 1/100$,\n  \\[\n  D_\\infty(\\delta)=\\tfrac3{40}\\delta^5-\\tfrac{27}{200}\\delta^6+O(\\delta^7),\n  \\qquad B_\\delta=\\tfrac38\\delta^4+O(\\delta^5).\n  \\]\n  \\end{theorem}",
+      "public_declarations": [
+        "CurieWeiss.Stochastic.ActualMFPT.stopped_uniform_comparison_and_small_signal",
+        "CurieWeiss.Stochastic.ActualMFPT.unstopped_uniform_comparison_and_small_signal",
+        "CurieWeiss.Hybrid.Deterministic.uniform_scalar_expansions"
+      ],
+      "runtime_status": "FRESH_PROJECT_SOURCE_TYPE_AXIOM_AND_KERNEL_VERIFIED",
+      "public_proof_admission_status": "ADMITTED_SEALED"
+    },
+    {
+      "label": "cor:crossover",
+      "source_lines": [
+        89,
+        93
+      ],
+      "statement_LaTeX": "\\begin{corollary}[Crossover]\\label{cor:crossover}\n  In the joint limit $\\delta\\to0^+$, $K\\to\\infty$, the ratio tends to\n  $1$ if $L\\to0$ and to $e^{3\\ell/40}$ if $L\\to\\ell\\in(0,\\infty)$.\n  If $L\\to\\infty$, then $\\log(T_J/T_D)/L\\to3/40$ and $T_J/T_D\\to\\infty$.\n  \\end{corollary}",
+      "public_declarations": [
+        "CurieWeiss.Stochastic.ActualMFPT.stopped_q25",
+        "CurieWeiss.Stochastic.ActualMFPT.unstopped_q25"
+      ],
+      "runtime_status": "FRESH_PROJECT_SOURCE_TYPE_AXIOM_AND_KERNEL_VERIFIED",
+      "public_proof_admission_status": "ADMITTED_SEALED"
+    },
+    {
+      "label": "cor:small-signal",
+      "source_lines": [
+        94,
+        98
+      ],
+      "statement_LaTeX": "\\begin{corollary}[Small signals]\\label{cor:small-signal}\n  In the same joint limit, suppose $L\\to0$ and\n  $N^{-1}+e^{-cK}=o(L)$ with the constant in the theorem. Then\n  both $\\log(T_J/T_D)/L$ and $(T_J/T_D-1)/L$ tend to $3/40$.\n  \\end{corollary}",
+      "public_declarations": [
+        "CurieWeiss.Stochastic.ActualMFPT.stopped_uniform_comparison_and_small_signal",
+        "CurieWeiss.Stochastic.ActualMFPT.unstopped_uniform_comparison_and_small_signal"
+      ],
+      "runtime_status": "FRESH_PROJECT_SOURCE_TYPE_AXIOM_AND_KERNEL_VERIFIED",
+      "public_proof_admission_status": "ADMITTED_SEALED"
+    },
+    {
+      "label": "lem:cw-envelope",
+      "source_lines": [
+        205,
+        213
+      ],
+      "statement_LaTeX": "\\begin{lemma}\\label{lem:cw-envelope}\nFor $\\Phi=F,V_\\infty$,\n\\begin{align}\n \\Phi(x)-\\Phi(s)&\\ge c\\delta(x+s)^2 &&(-1\\le x\\le0),\\label{eq:cw-well}\\\\\n -\\Phi(x)&\\asymp\\delta x^2 &&(x_i\\le x\\le0).\\label{eq:cw-top}\n\\end{align}\nThe gap in \\eqref{eq:cw-well} is bounded below by a positive constant on\n$[-1,-1/2]$. On $|x+s|\\le w$ it is at most $C/N$.\n\\end{lemma}",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.Manuscript.manuscript_common_envelopes"
+      ],
+      "runtime_status": "FRESH_PROJECT_SOURCE_TYPE_AXIOM_AND_KERNEL_VERIFIED",
+      "public_proof_admission_status": "ADMITTED_SEALED"
+    },
+    {
+      "label": "prop:cw-marginal",
+      "source_lines": [
+        267,
+        275
+      ],
+      "statement_LaTeX": "\\begin{proposition}\\label{prop:cw-marginal}\nLet $\\widetilde W_J=e^{NF(s)}W_J$ and\n$\\widetilde W_D=e^{NU(s)}W_D$. Then\n\\begin{equation}\\label{eq:cw-relative}\n \\frac{\\widetilde W_J}{\\widetilde W_D}=1+O(N^{-1}+e^{-cK}),\n \\qquad \\frac{R_J}{R_D}=1+O(N^{-1}).\n\\end{equation}\nBoth centered masses are comparable to $w$ and both resistances to $Nw$.\n\\end{proposition}",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.Manuscript.manuscript_marginal_comparison"
+      ],
+      "runtime_status": "FRESH_PROJECT_SOURCE_TYPE_AXIOM_AND_KERNEL_VERIFIED",
+      "public_proof_admission_status": "ADMITTED_SEALED"
+    },
+    {
+      "label": "lem:cw-pair",
+      "source_lines": [
+        287,
+        294
+      ],
+      "statement_LaTeX": "\\begin{lemma}\\label{lem:cw-pair}\nUse $(g,d,p)=(g_W,d_W,-s)$ on $|x+s|\\le\\sqrt\\delta/3$ and\n$(g,d,p)=(g_R,d_R,0)$ on $[x_i,0]$. With $u=(x-p)/w$, in both cases\n\\begin{equation}\\label{eq:cw-pair}\n |d(x)-g(x)|\\le \\frac C N(1+u^4)e^{-cu^2},\n \\qquad w^2|g''(x)|\\le C(1+u^2)e^{-cu^2}.\n\\end{equation}\n\\end{lemma}",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.actual_profile_pair"
+      ],
+      "runtime_status": "FRESH_PROJECT_SOURCE_TYPE_AXIOM_AND_KERNEL_VERIFIED",
+      "public_proof_admission_status": "ADMITTED_SEALED"
+    }
+  ],
+  "Hybrid_public_theorems": [
+    {
+      "name": "CurieWeiss.Hybrid.residual_zero",
+      "module": "CurieWeiss.Hybrid.Frozen.ResidualZero",
+      "type_sha256": "6c6c4b22ebbdc5d38ca6072d921e49dacd727f4573131a8c8651cfcc8ada5997",
+      "exact_command_and_body": "public theorem residual_zero :\n    ∀ p : CurieWeiss.Physical.Parameters,\n    finiteResidual p ⟨0, by constructor <;> norm_num⟩ = 0 :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.ResidualZero.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.adjusted_eq_limiting_add_residual",
+      "module": "CurieWeiss.Hybrid.Frozen.AdjustedResidualIdentity",
+      "type_sha256": "89225f8688a298645bd5e87d897d48f864ad3e8ad9646e3ff6120d0f00a9f07b",
+      "exact_command_and_body": "public theorem adjusted_eq_limiting_add_residual :\n    ∀ (p : CurieWeiss.Physical.Parameters) (x : CurieWeiss.Physical.Coordinate),\n    CurieWeiss.Physical.U p x = limitingPotential p x + finiteResidual p x / (p.N : ℝ) :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.AdjustedResidualIdentity.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.residual_hasDerivAt",
+      "module": "CurieWeiss.Hybrid.Frozen.ResidualHasDerivAt",
+      "type_sha256": "56cae9c2f72f6e4bc7d489c6e8d78a4ed6667766c931fc4159905594d5036a54",
+      "exact_command_and_body": "public theorem residual_hasDerivAt :\n    ∀ (p : CurieWeiss.Physical.Parameters) (x : ℝ), x ∈ Ioo (-1 : ℝ) 1 →\n    HasDerivAt\n      (fun y : ℝ => (p.N : ℝ) *\n        (CurieWeiss.exactPotential p.N (CurieWeiss.Physical.beta p) y -\n          ∫ r in (0 : ℝ)..y, CurieWeiss.reducedSlope (CurieWeiss.Physical.beta p) r) -\n        Real.log (Real.cosh (CurieWeiss.Physical.beta p * y)))\n      (-(CurieWeiss.Physical.beta p) * CurieWeiss.localTanh (CurieWeiss.Physical.beta p) x *\n          CurieWeiss.reducedSlope (CurieWeiss.Physical.beta p) x ^ 2 +\n        CurieWeiss.localTanh (CurieWeiss.Physical.beta p) x *\n          (1 - CurieWeiss.reducedSlope (CurieWeiss.Physical.beta p) x ^ 2) *\n          ((p.N : ℝ) * CurieWeiss.finiteQ p.N (CurieWeiss.Physical.beta p) /\n            (1 + CurieWeiss.finiteQ p.N (CurieWeiss.Physical.beta p) *\n              CurieWeiss.localTanh (CurieWeiss.Physical.beta p) x *\n              CurieWeiss.reducedSlope (CurieWeiss.Physical.beta p) x) -\n            CurieWeiss.Physical.beta p)) x :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.ResidualHasDerivAt.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.residual_uniform_bounds",
+      "module": "CurieWeiss.Hybrid.Frozen.ResidualUniformBounds",
+      "type_sha256": "7d65cf194f141415605096731f0cd86223f20ea8e4543f443ab5683c29529ae7",
+      "exact_command_and_body": "public theorem residual_uniform_bounds :\n    ∃ C K0 : ℝ, 0 < C ∧ 1 ≤ K0 ∧\n    ∀ p : CurieWeiss.Physical.Parameters, K0 ≤ CurieWeiss.Physical.K p →\n      (∀ x : CurieWeiss.Physical.Coordinate, |finiteResidual p x| ≤ C) ∧\n      |finiteResidual p (CurieWeiss.Physical.wellCoordinate p) +\n        CurieWeiss.Physical.beta p *\n          CurieWeiss.phaseResidual (CurieWeiss.Physical.beta p) (CurieWeiss.Physical.s p)| ≤\n        C / (p.N : ℝ) :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.ResidualUniformBounds.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.hybrid_joint_green_comparison",
+      "module": "CurieWeiss.Hybrid.Frozen.JointGreenComparison",
+      "type_sha256": "13cc5ba0065b3811f5feebd76e5802c79a1cf92b1f893847ba5652295605dd1d",
+      "exact_command_and_body": "public theorem hybrid_joint_green_comparison :\n    ∃ C c K0 : ℝ, 0 < C ∧ 0 < c ∧ 1 ≤ K0 ∧\n    ∀ (p : CurieWeiss.Physical.Parameters) (i : CurieWeiss.Physical.Initial p),\n      K0 ≤ CurieWeiss.Physical.K p →\n      0 < CurieWeiss.Physical.GJ p i ∧ 0 < CurieWeiss.Physical.GD p i ∧\n      |Real.log (CurieWeiss.Physical.GJ p i / CurieWeiss.Physical.GD p i) -\n        (p.N : ℝ) * (CurieWeiss.Physical.wellU p - CurieWeiss.Physical.wellF p)| ≤\n          C * (1 / (p.N : ℝ) + Real.exp (-c * CurieWeiss.Physical.K p)) ∧\n      |Real.log (CurieWeiss.Physical.GJ p i / CurieWeiss.Physical.GD p i) -\n        (p.N : ℝ) * CurieWeiss.limitingBarrierDifference\n          (CurieWeiss.Physical.beta p) (CurieWeiss.Physical.s p) +\n        CurieWeiss.Physical.beta p *\n          CurieWeiss.phaseResidual (CurieWeiss.Physical.beta p) (CurieWeiss.Physical.s p)| ≤\n          C * (1 / (p.N : ℝ) + Real.exp (-c * CurieWeiss.Physical.K p)) :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.JointGreenComparison.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.actual_profile_pair",
+      "module": "CurieWeiss.Hybrid.Frozen.ActualProfilePair",
+      "type_sha256": "e7a29e8d701cb3752eff07cec9312a12f13060b3fdda4f5808f4aa5cddd28e3c",
+      "exact_command_and_body": "public theorem actual_profile_pair :\n    ∃ C c K0 : ℝ, 0 < C ∧ 0 < c ∧ 1 ≤ K0 ∧\n    ∀ (p : CurieWeiss.Physical.Parameters) (i : CurieWeiss.Physical.Initial p),\n      K0 ≤ CurieWeiss.Physical.K p →\n      (∀ x : WellCoordinate p,\n        |wellDiffusion p x.val - wellReference p x| ≤\n          C / (p.N : ℝ) * (1 + ((x.val.val + CurieWeiss.Physical.s p) / CurieWeiss.Physical.w p) ^ 4) * Real.exp (-c * ((x.val.val + CurieWeiss.Physical.s p) / CurieWeiss.Physical.w p) ^ 2) ∧\n        DifferentiableAt ℝ (fun y : ℝ => (Real.sqrt (1 - y ^ 2))⁻¹ * Real.exp (-((p.N : ℝ) * (CurieWeiss.entropyPotential (CurieWeiss.Physical.beta p) y - CurieWeiss.Physical.wellF p)))) x.val.val ∧\n        DifferentiableAt ℝ (deriv (fun y : ℝ => (Real.sqrt (1 - y ^ 2))⁻¹ * Real.exp (-((p.N : ℝ) * (CurieWeiss.entropyPotential (CurieWeiss.Physical.beta p) y - CurieWeiss.Physical.wellF p))))) x.val.val ∧\n        CurieWeiss.Physical.w p ^ 2 * |deriv (deriv (fun y : ℝ => (Real.sqrt (1 - y ^ 2))⁻¹ * Real.exp (-((p.N : ℝ) * (CurieWeiss.entropyPotential (CurieWeiss.Physical.beta p) y - CurieWeiss.Physical.wellF p))))) x.val.val| ≤\n          C * (1 + ((x.val.val + CurieWeiss.Physical.s p) / CurieWeiss.Physical.w p) ^ 2) * Real.exp (-c * ((x.val.val + CurieWeiss.Physical.s p) / CurieWeiss.Physical.w p) ^ 2)) ∧\n      (∀ x : CurieWeiss.Physical.Coordinate, CurieWeiss.Physical.position p i.val ≤ x.val ∧ x.val ≤ 0 →\n        |saddleDiffusion p x - saddleReference p x| ≤\n          C / (p.N : ℝ) * (1 + (x.val / CurieWeiss.Physical.w p) ^ 4) * Real.exp (-c * (x.val / CurieWeiss.Physical.w p) ^ 2) ∧\n        DifferentiableAt ℝ (fun y : ℝ => Real.cosh (CurieWeiss.Physical.beta p * y) * Real.exp ((p.N : ℝ) * CurieWeiss.entropyPotential (CurieWeiss.Physical.beta p) y)) x.val ∧\n        DifferentiableAt ℝ (deriv (fun y : ℝ => Real.cosh (CurieWeiss.Physical.beta p * y) * Real.exp ((p.N : ℝ) * CurieWeiss.entropyPotential (CurieWeiss.Physical.beta p) y))) x.val ∧\n        CurieWeiss.Physical.w p ^ 2 * |deriv (deriv (fun y : ℝ => Real.cosh (CurieWeiss.Physical.beta p * y) * Real.exp ((p.N : ℝ) * CurieWeiss.entropyPotential (CurieWeiss.Physical.beta p) y))) x.val| ≤\n          C * (1 + (x.val / CurieWeiss.Physical.w p) ^ 2) * Real.exp (-c * (x.val / CurieWeiss.Physical.w p) ^ 2)) :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.ActualProfilePair.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.root_inversion",
+      "module": "CurieWeiss.Hybrid.Frozen.DeterministicCloseout.RootInversion",
+      "type_sha256": "e688e8970df7ccc2f1c7e5ddfd481eb58853703f8b7bbdf30780e8bd5d5eb20a",
+      "exact_command_and_body": "public theorem root_inversion :\n  ∃ C:ℝ,0<C ∧ ∀ (δ s:ℝ),0<δ → δ≤1/100 → s∈Ioo (0:ℝ) 1 →\n      Real.artanh s=(1+δ)*s →\n      |s^2-3*δ+(27/5:ℝ)*δ^2|≤C*δ^3 :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.DeterministicCloseout.RootInversion.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.fixed_coordinate_phase_expansion",
+      "module": "CurieWeiss.Hybrid.Frozen.DeterministicCloseout.FixedCoordinatePhaseExpansion",
+      "type_sha256": "b662cd400c28248d8b5d631172291f6fe87fa2b2d2dcb3581423d2f0932ed796",
+      "exact_command_and_body": "public theorem fixed_coordinate_phase_expansion :\n  ∃ C:ℝ,0<C ∧ ∀ (δ s:ℝ),0<δ → δ≤1/100 → s∈Ioo (0:ℝ) 1 →\n      Real.artanh s=(1+δ)*s → ∀ u∈Icc (0:ℝ) 1,\n      |CurieWeiss.thermodynamicSlope (1+δ) (s*u)+\n        s^3*(u*(1-u^2)/3)+s^5*(u*(1-u^4)/5)|≤C*s^7 :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.DeterministicCloseout.FixedCoordinatePhaseExpansion.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.barrier_in_well_coordinate",
+      "module": "CurieWeiss.Hybrid.Frozen.DeterministicCloseout.BarrierInWellCoordinate",
+      "type_sha256": "090bbccda98c3a92b5836dd7612ae8c9d6863e389cc5a73cb515fa7b64606082",
+      "exact_command_and_body": "public theorem barrier_in_well_coordinate :\n  ∃ C:ℝ,0<C ∧ ∀ (δ s:ℝ),0<δ → δ≤1/100 → s∈Ioo (0:ℝ) 1 →\n      Real.artanh s=(1+δ)*s →\n      |CurieWeiss.limitingBarrierDifference (1+δ) s-s^10/3240-s^12/1350|≤C*s^14 :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.DeterministicCloseout.BarrierInWellCoordinate.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.residual_in_well_coordinate",
+      "module": "CurieWeiss.Hybrid.Frozen.DeterministicCloseout.ResidualInWellCoordinate",
+      "type_sha256": "f22a7b9209e07b708f3d38f409c8e83087654996377945375db3c9cbe58461b8",
+      "exact_command_and_body": "public theorem residual_in_well_coordinate :\n  ∃ C : ℝ, 0 < C ∧ ∀ δ s : ℝ,\n  0 < δ → δ ≤ 1/100 → s ∈ Ioo (0:ℝ) 1 → Real.artanh s = (1+δ)*s →\n  |CurieWeiss.phaseResidual (1+δ) s - s^8/216| ≤ C*s^10 :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.DeterministicCloseout.ResidualInWellCoordinate.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.uniform_scalar_expansions",
+      "module": "CurieWeiss.Hybrid.Frozen.DeterministicCloseout.UniformScalarExpansions",
+      "type_sha256": "a529c97677fa05f03e44eeab3c54fb5da8e60d73feead8c62611125c88d9f29c",
+      "exact_command_and_body": "public theorem uniform_scalar_expansions :\n  ∃ C : ℝ, 0 < C ∧ ∀ δ s : ℝ,\n  0 < δ → δ ≤ 1/100 → s ∈ Ioo (0:ℝ) 1 → Real.artanh s = (1+δ)*s →\n  |CurieWeiss.limitingBarrierDifference (1+δ) s - (3/40:ℝ)*δ^5 +\n    (27/200:ℝ)*δ^6| ≤ C*δ^7 ∧\n  |CurieWeiss.phaseResidual (1+δ) s - (3/8:ℝ)*δ^4| ≤ C*δ^5 :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.DeterministicCloseout.UniformScalarExpansions.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.limiting_barrier_pos",
+      "module": "CurieWeiss.Hybrid.Frozen.DeterministicCloseout.LimitingBarrierPos",
+      "type_sha256": "fff5a7bca6f7710caea1c8bbfab65cc372cf538fecfb8ae47350dca38277b9a0",
+      "exact_command_and_body": "public theorem limiting_barrier_pos :\n  ∀ δ s : ℝ, 0 < δ → δ ≤ 1 / 100 → s ∈ Ioo (0 : ℝ) 1 →\n  Real.artanh s = (1 + δ) * s →\n    0 < CurieWeiss.limitingBarrierDifference (1 + δ) s :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.DeterministicCloseout.LimitingBarrierPos.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.green_q24",
+      "module": "CurieWeiss.Hybrid.Frozen.DeterministicCloseout.GreenQ24",
+      "type_sha256": "4fa5278eef5ce27f5288f194066d5a05393bb6d20c3674447336d4da132b1f59",
+      "exact_command_and_body": "public theorem green_q24 :\n  ∃ C K0 : ℝ, 0 < C ∧ 1 ≤ K0 ∧\n      ∀ (p : Parameters) (i : Initial p), K0 ≤ K p →\n        |Real.log (GJ p i / GD p i) - (3 / 40 : ℝ) * L p| ≤\n          C * (p.delta * L p + p.delta ^ 4 + 1 / K p) ∧\n        p.delta ^ 4 / L p = 1 / ((p.N : ℝ) * p.delta) ∧\n        1 / ((p.N : ℝ) * p.delta) = p.delta / K p :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.DeterministicCloseout.GreenQ24.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.green_q25",
+      "module": "CurieWeiss.Hybrid.Frozen.DeterministicCloseout.GreenQ25",
+      "type_sha256": "ee64815c6ee9ec85e24f6130c625ff9bdb0c919b677da4986adcd15b74a8d7e2",
+      "exact_command_and_body": "public theorem green_q25 :\n  ∃ C K0 : ℝ, 0 < C ∧ 1 ≤ K0 ∧\n      (∀ (p : Parameters) (i : Initial p), K0 ≤ K p →\n        |Real.log (GJ p i / GD p i) / L p - (3 / 40 : ℝ)| ≤\n          C * (p.delta + p.delta ^ 4 / L p + 1 / (K p * L p))) ∧\n      ∀ (p : ℕ → Parameters) (i : ∀ n : ℕ, Initial (p n)),\n        Tendsto (fun n => (p n).delta) atTop (𝓝 (0 : ℝ)) →\n        Tendsto (fun n => K (p n)) atTop atTop →\n          (Tendsto (fun n => L (p n)) atTop (𝓝 (0 : ℝ)) →\n            Tendsto (fun n => Real.log (GJ (p n) (i n) / GD (p n) (i n))) atTop (𝓝 (0 : ℝ)) ∧\n            Tendsto (fun n => GJ (p n) (i n) / GD (p n) (i n)) atTop (𝓝 (1 : ℝ))) ∧\n          (∀ ell : ℝ, 0 < ell →\n            Tendsto (fun n => L (p n)) atTop (𝓝 ell) →\n              Tendsto (fun n => Real.log (GJ (p n) (i n) / GD (p n) (i n))) atTop\n                (𝓝 ((3 / 40 : ℝ) * ell)) ∧\n              Tendsto (fun n => GJ (p n) (i n) / GD (p n) (i n)) atTop\n                (𝓝 (Real.exp ((3 / 40 : ℝ) * ell)))) ∧\n          (Tendsto (fun n => L (p n)) atTop atTop →\n            Tendsto (fun n => Real.log (GJ (p n) (i n) / GD (p n) (i n)) / L (p n)) atTop\n              (𝓝 (3 / 40 : ℝ)) ∧\n            Tendsto (fun n => Real.log (GJ (p n) (i n) / GD (p n) (i n))) atTop atTop ∧\n            Tendsto (fun n => GJ (p n) (i n) / GD (p n) (i n)) atTop atTop) :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.DeterministicCloseout.GreenQ25.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.uniform_green_comparison_and_small_signal",
+      "module": "CurieWeiss.Hybrid.Frozen.DeterministicCloseout.UniformGreenComparisonAndSmallSignal",
+      "type_sha256": "9b2bd5efe9141500064984a22c2b37b5fe7fa0fdb2446f0c99795b0430f8a84f",
+      "exact_command_and_body": "public theorem uniform_green_comparison_and_small_signal :\n  ∃ C c K0 : ℝ, 0 < C ∧ 0 < c ∧ 1 ≤ K0 ∧\n  (∀ (p : Parameters) (i : Initial p), K0 ≤ K p →\n    0 < GJ p i ∧ 0 < GD p i ∧\n    |Real.log (GJ p i / GD p i) -\n      (p.N : ℝ) * (wellU p - wellF p)| ≤\n      C * (1 / (p.N : ℝ) + Real.exp (-c * K p)) ∧\n    |Real.log (GJ p i / GD p i) -\n      (p.N : ℝ) * CurieWeiss.limitingBarrierDifference (beta p) (s p) +\n      beta p * CurieWeiss.phaseResidual (beta p) (s p)| ≤\n      C * (1 / (p.N : ℝ) + Real.exp (-c * K p)) ∧\n    |Real.log (GJ p i / GD p i) - (3 / 40 : ℝ) * L p +\n      (27 / 200 : ℝ) * p.delta * L p + (3 / 8 : ℝ) * p.delta ^ 4| ≤\n      C * (p.delta ^ 2 * L p + p.delta ^ 5 +\n        1 / (p.N : ℝ) + Real.exp (-c * K p))) ∧\n  (∀ δ s : ℝ, 0 < δ → δ ≤ 1 / 100 → s ∈ Ioo (0 : ℝ) 1 →\n    Real.artanh s = (1 + δ) * s →\n    |CurieWeiss.limitingBarrierDifference (1 + δ) s -\n      (3 / 40 : ℝ) * δ ^ 5 + (27 / 200 : ℝ) * δ ^ 6| ≤ C * δ ^ 7 ∧\n    |CurieWeiss.phaseResidual (1 + δ) s - (3 / 8 : ℝ) * δ ^ 4| ≤ C * δ ^ 5) ∧\n  ∀ (p : ℕ → Parameters) (i : ∀ n, Initial (p n)),\n    Tendsto (fun n => (p n).delta) atTop (𝓝 (0 : ℝ)) →\n    Tendsto (fun n => K (p n)) atTop atTop →\n    (Tendsto (fun n => (1 / ((p n).N : ℝ) + Real.exp (-c * K (p n))) /\n        L (p n)) atTop (𝓝 (0 : ℝ)) →\n      Tendsto (fun n => Real.log (GJ (p n) (i n) / GD (p n) (i n)) /\n          L (p n)) atTop (𝓝 (3 / 40 : ℝ)) ∧\n      (Tendsto (fun n => L (p n)) atTop (𝓝 (0 : ℝ)) →\n        Tendsto (fun n => (GJ (p n) (i n) / GD (p n) (i n) - 1) /\n          L (p n)) atTop (𝓝 (3 / 40 : ℝ)))) ∧\n    (Tendsto (fun n => K (p n) * L (p n)) atTop atTop →\n      Tendsto (fun n => (1 / ((p n).N : ℝ) + Real.exp (-c * K (p n))) /\n        L (p n)) atTop (𝓝 (0 : ℝ))) :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.DeterministicCloseout.UniformGreenComparisonAndSmallSignal.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.green_eventual_lower_bounds",
+      "module": "CurieWeiss.Hybrid.Frozen.DeterministicCloseout.GreenEventualLowerBounds",
+      "type_sha256": "79af6b9c2f29c2c2476dd58d829d64953db26f3eac0734d51a5fa0b6211c4c0e",
+      "exact_command_and_body": "public theorem green_eventual_lower_bounds :\n  ∀ (p : ℕ → Parameters) (i : ∀ n, Initial (p n)),\n  Tendsto (fun n => (p n).delta) atTop (𝓝 (0 : ℝ)) →\n  Tendsto (fun n => K (p n)) atTop atTop →\n  ∀ ε : ℝ, 0 < ε →\n    ∀ᶠ n in atTop,\n      -ε ≤ Real.log (GJ (p n) (i n) / GD (p n) (i n)) ∧\n      1 - ε ≤ GJ (p n) (i n) / GD (p n) (i n) :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.DeterministicCloseout.GreenEventualLowerBounds.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.physical_log_cosh_normalization",
+      "module": "CurieWeiss.Hybrid.Frozen.DeterministicCloseout.PhysicalLogCoshNormalization",
+      "type_sha256": "3c58fd7a5fc8311956653b4791bd0f8fd00f21a9e23c7bfea280ba38adae54ce",
+      "exact_command_and_body": "public theorem physical_log_cosh_normalization :\n  ∃ C : ℝ, 0 < C ∧ ∀ δ s : ℝ,\n  0 < δ → δ ≤ 1/100 → s ∈ Ioo (0:ℝ) 1 → Real.artanh s = (1+δ)*s →\n  Real.log (Real.cosh ((1+δ)*s)) = -(1/2:ℝ)*Real.log (1-s^2) ∧\n  |Real.log (Real.cosh ((1+δ)*s)) - (3/2:ℝ)*δ| ≤ C*δ^2 :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.DeterministicCloseout.PhysicalLogCoshNormalization.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.physical_A_representation",
+      "module": "CurieWeiss.Hybrid.Frozen.DeterministicCloseout.PhysicalARepresentation",
+      "type_sha256": "ec9d43f39636764c9a9520a6882d04ebeca1a151f3ff9a154ba7b89ef18319ba",
+      "exact_command_and_body": "public theorem physical_A_representation :\n  ∀ p : Parameters,\n  (∫ x in (0:ℝ)..s p, CurieWeiss.localTanh (beta p) x * (1-CurieWeiss.reducedSlope (beta p) x^2)) = Real.log (Real.cosh (beta p*s p))/beta p -\n    CurieWeiss.phaseResidual (beta p) (s p) ∧\n  |(∫ x in (0:ℝ)..s p, CurieWeiss.localTanh (beta p) x * (1-CurieWeiss.reducedSlope (beta p) x^2))| ≤ 1 :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.DeterministicCloseout.PhysicalARepresentation.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.physical_well_geometry",
+      "module": "CurieWeiss.Hybrid.Frozen.DeterministicCloseout.PhysicalWellGeometry",
+      "type_sha256": "b51e957de6d1c24003cb36e52e96b3d81bef721c90df8181097ddb5c43d2bc91",
+      "exact_command_and_body": "public theorem physical_well_geometry :\n  ∃ C K0 : ℝ, 0 < C ∧ 1 ≤ K0 ∧ ∀ p : Parameters, K0 ≤ K p →\n  (∃! r : ℝ, 0 < r ∧ r < 1 ∧ CurieWeiss.effectiveTanh p.N (beta p) r = r) ∧\n  ∀ r : ℝ, 0 < r → r < 1 → CurieWeiss.effectiveTanh p.N (beta p) r = r →\n    Real.sqrt (2*p.delta) < r ∧ r < s p ∧\n    deriv (CurieWeiss.exactPotential p.N (beta p)) r = 0 ∧\n    0 < deriv (deriv (CurieWeiss.exactPotential p.N (beta p))) r ∧\n    0 ≤ s p^2-r^2 ∧ s p^2-r^2 ≤ 6*(CurieWeiss.finiteQ p.N (beta p)) ∧\n    0 ≤ s p-r ∧ s p-r ≤ C*(CurieWeiss.finiteQ p.N (beta p))/Real.sqrt p.delta ∧\n    0 ≤ CurieWeiss.exactPotential p.N (beta p) (s p)-CurieWeiss.exactPotential p.N (beta p) (r) ∧\n    CurieWeiss.exactPotential p.N (beta p) (s p)-CurieWeiss.exactPotential p.N (beta p) (r) ≤ 12*(CurieWeiss.finiteQ p.N (beta p))^2 ∧\n    CurieWeiss.effectiveTanh p.N (beta p) (-r) = -r ∧\n    CurieWeiss.exactPotential p.N (beta p) (-r) = CurieWeiss.exactPotential p.N (beta p) (r) ∧\n    deriv (CurieWeiss.exactPotential p.N (beta p)) (-r) = 0 ∧\n    0 < deriv (deriv (CurieWeiss.exactPotential p.N (beta p))) (-r) ∧\n    (∀ x ∈ Icc (-1:ℝ) 1, CurieWeiss.exactPotential p.N (beta p) (r) ≤ CurieWeiss.exactPotential p.N (beta p) (x)) :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.DeterministicCloseout.PhysicalWellGeometry.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.physical_barrier_comparison",
+      "module": "CurieWeiss.Hybrid.Frozen.DeterministicCloseout.PhysicalBarrierComparison",
+      "type_sha256": "ad2ca7576828db4a8f99daac517be97b64c6f8b92a6009c3e180264a6f0b947c",
+      "exact_command_and_body": "public theorem physical_barrier_comparison :\n  ∃ C K0 : ℝ, 0 < C ∧ 1 ≤ K0 ∧ ∀ p : Parameters, K0 ≤ K p →\n  (∃! r : ℝ, 0 < r ∧ r < 1 ∧ CurieWeiss.effectiveTanh p.N (beta p) r = r) ∧\n  ∀ r : ℝ, 0 < r → r < 1 → CurieWeiss.effectiveTanh p.N (beta p) r = r →\n    |(p.N:ℝ)*(CurieWeiss.exactPotential p.N (beta p) (r) - wellF p) - (p.N:ℝ)*CurieWeiss.limitingBarrierDifference (beta p) (s p) - Real.log (Real.cosh (beta p*s p)) + beta p*CurieWeiss.phaseResidual (beta p) (s p)| ≤ C/(p.N:ℝ) ∧\n    |(CurieWeiss.exactPotential p.N (beta p) (r) - wellF p) - CurieWeiss.limitingBarrierDifference (beta p) (s p) - (CurieWeiss.finiteQ p.N (beta p))*(∫ x in (0:ℝ)..s p, CurieWeiss.localTanh (beta p) x * (1-CurieWeiss.reducedSlope (beta p) x^2))| ≤ C*(CurieWeiss.finiteQ p.N (beta p))^2 ∧\n    |(CurieWeiss.exactPotential p.N (beta p) (r) - wellF p) - (3/40:ℝ)*p.delta^5 - (3/2:ℝ)*p.delta/(p.N:ℝ)| ≤\n      C*(p.delta^6+p.delta^2/(p.N:ℝ)+1/(p.N:ℝ)^2) ∧\n    |(CurieWeiss.exactPotential p.N (beta p) (r) - wellF p)/((3/40:ℝ)*p.delta^5+(3/2:ℝ)*p.delta/(p.N:ℝ))-1| ≤\n      C*(p.delta+1/((p.N:ℝ)*p.delta)) :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.DeterministicCloseout.PhysicalBarrierComparison.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.physical_barrier_crossover",
+      "module": "CurieWeiss.Hybrid.Frozen.DeterministicCloseout.PhysicalBarrierCrossover",
+      "type_sha256": "dcad2702f5f5e414ac2ecef11504727e16a5f3021c4389b9ef225e0e3697f4c2",
+      "exact_command_and_body": "public theorem physical_barrier_crossover :\n  ∀ (p : ℕ → Parameters),\n  Tendsto (fun n => (p n).delta) atTop (𝓝 (0:ℝ)) →\n  Tendsto (fun n => K (p n)) atTop atTop →\n  (∀ᶠ n in atTop,∃ r:ℝ,0<r ∧ r<1 ∧ CurieWeiss.effectiveTanh (p n).N (1+(p n).delta) r=r) ∧\n    ∀ r:ℕ→ℝ,\n      (∀ᶠ n in atTop,0<r n ∧ r n<1 ∧\n        CurieWeiss.effectiveTanh (p n).N (1+(p n).delta) (r n)=r n) →\n      (Tendsto (fun n=>((p n).N:ℝ)*(p n).delta^4) atTop atTop →\n        Tendsto (fun n=>(CurieWeiss.exactPotential (p n).N (beta (p n)) (r n)-wellF (p n))/\n          (p n).delta^5) atTop (𝓝 (3/40:ℝ))) ∧\n      (∀ m0:ℝ,0<m0 → Tendsto (fun n=>((p n).N:ℝ)*(p n).delta^4) atTop (𝓝 m0) →\n        Tendsto (fun n=>(CurieWeiss.exactPotential (p n).N (beta (p n)) (r n)-wellF (p n))/\n          (p n).delta^5) atTop (𝓝 ((3/40:ℝ)+(3/2:ℝ)/m0))) ∧\n      (Tendsto (fun n=>((p n).N:ℝ)*(p n).delta^4) atTop (𝓝 (0:ℝ)) →\n        Tendsto (fun n=>(CurieWeiss.exactPotential (p n).N (beta (p n)) (r n)-wellF (p n))/\n          ((3/2:ℝ)*(p n).delta/((p n).N:ℝ))) atTop (𝓝 (1:ℝ))) :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.DeterministicCloseout.PhysicalBarrierCrossover.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.physical_green_barrier_comparison",
+      "module": "CurieWeiss.Hybrid.Frozen.DeterministicCloseout.PhysicalGreenBarrierComparison",
+      "type_sha256": "a3816a8cb3afb48720873f70d030191628d4323a3fecaf3dbf59db93d9cd5a74",
+      "exact_command_and_body": "public theorem physical_green_barrier_comparison :\n  ∃ C c K0 : ℝ, 0 < C ∧ 0 < c ∧ 1 ≤ K0 ∧\n  ∀ p : Parameters, K0 ≤ K p →\n  (∃! r : ℝ, 0 < r ∧ r < 1 ∧ CurieWeiss.effectiveTanh p.N (beta p) r = r) ∧\n  ∀ r : ℝ, 0 < r → r < 1 → CurieWeiss.effectiveTanh p.N (beta p) r = r →\n  ∀ i : Initial p,\n    0 < GJ p i ∧ 0 < GD p i ∧\n    |Real.log (GJ p i/GD p i) - (p.N:ℝ)*(CurieWeiss.exactPotential p.N (beta p) (r) - wellF p) + Real.log (Real.cosh (beta p*s p))| ≤\n      C*(1/(p.N:ℝ)+Real.exp (-c*K p)) :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.DeterministicCloseout.PhysicalGreenBarrierComparison.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.quartic_path_example",
+      "module": "CurieWeiss.Hybrid.Frozen.DeterministicCloseout.QuarticPathExample",
+      "type_sha256": "5e49ebd2c14c1a07a3fb63f832dd74354f7e82dbb3c6266633e7657168294729",
+      "exact_command_and_body": "public theorem quartic_path_example :\n  (∃ p : ℕ → Parameters,\n    Tendsto (fun n => ((p n).N:ℝ)) atTop atTop ∧\n    ∀ n, (p n).delta = Real.rpow ((p n).N:ℝ) (-(1/4:ℝ))) ∧\n  ∀ (p : ℕ → Parameters) (i : ∀ n, Initial (p n)),\n    Tendsto (fun n => ((p n).N:ℝ)) atTop atTop →\n    (∀ n, (p n).delta = Real.rpow ((p n).N:ℝ) (-(1/4:ℝ))) →\n    (∀ᶠ n in atTop, ∃ r : ℝ, 0 < r ∧ r < 1 ∧\n      CurieWeiss.effectiveTanh (p n).N (beta (p n)) r = r) ∧\n    ∀ r : ℕ → ℝ,\n      (∀ᶠ n in atTop, 0 < r n ∧ r n < 1 ∧\n        CurieWeiss.effectiveTanh (p n).N (beta (p n)) (r n) = r n) →\n      Tendsto (fun n =>\n        (CurieWeiss.exactPotential (p n).N (beta (p n)) (r n)-wellF (p n)) /\n          (p n).delta^5) atTop (𝓝 (63/40:ℝ)) ∧\n      Tendsto (fun n => GJ (p n) (i n)/GD (p n) (i n)) atTop (𝓝 (1:ℝ)) :=\n-- FROZEN_ANCHOR_PROOF_BEGIN\nby exact CurieWeiss.Hybrid.Provider.DeterministicCloseout.QuarticPathExample.result\n",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    }
+  ],
+  "new_public_interfaces": [
+    {
+      "name": "CurieWeiss.Stochastic.SourceDiffusion.stopped_source_solution_exists",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.SourceModel.StoppedSourceSolutionExists",
+      "exact_command_and_body": "public theorem stopped_source_solution_exists :\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (p : Parameters) (v : SourceInitial)\n    (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω)) (W : Ω → ContinuousPath),\n  IsFilteredBrownian μ F W →\n  ∃ X R I : Ω → ContinuousPath,IsStoppedSourceSolution p v μ F W X R I := by\n  exact CurieWeiss.Stochastic.ReflectedDiffusionResearch.generic_stopped_source_exists",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.SourceDiffusion.stopped_source_solution_pathwise_unique",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.SourceModel.StoppedSourceSolutionPathwiseUnique",
+      "exact_command_and_body": "public theorem stopped_source_solution_pathwise_unique :\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (p : Parameters) (v : SourceInitial)\n    (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω)) (W : Ω → ContinuousPath),\n  IsFilteredBrownian μ F W →\n  ∀ X R I Y S J : Ω → ContinuousPath,\n  IsStoppedSourceSolution p v μ F W X R I → IsStoppedSourceSolution p v μ F W Y S J →\n  X=ᵐ[μ]Y ∧ R=ᵐ[μ]S ∧ I=ᵐ[μ]J := by\n  exact CurieWeiss.Stochastic.ReflectedDiffusionResearch.generic_stopped_source_pathwise_unique_exact_type",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.SourceDiffusion.stopped_source_solution_cross_space_law_unique",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.SourceModel.StoppedSourceSolutionCrossSpaceLawUnique",
+      "exact_command_and_body": "public theorem stopped_source_solution_cross_space_law_unique :\n  ∀ {Ω₁ Ω₂ : Type*} [MeasurableSpace Ω₁] [MeasurableSpace Ω₂]\n    (p : Parameters) (v : SourceInitial)\n    (μ₁ : Measure Ω₁) [IsProbabilityMeasure μ₁]\n    (μ₂ : Measure Ω₂) [IsProbabilityMeasure μ₂]\n    (F₁ : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω₁))\n    (F₂ : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω₂))\n    (W₁ X₁ R₁ I₁ : Ω₁ → ContinuousPath) (W₂ X₂ R₂ I₂ : Ω₂ → ContinuousPath),\n  IsFilteredBrownian μ₁ F₁ W₁ → IsFilteredBrownian μ₂ F₂ W₂ →\n  IsStoppedSourceSolution p v μ₁ F₁ W₁ X₁ R₁ I₁ →\n  IsStoppedSourceSolution p v μ₂ F₂ W₂ X₂ R₂ I₂ → μ₁.map X₁=μ₂.map X₂ := by\n  exact CurieWeiss.Stochastic.ReflectedDiffusionResearch.generic_stopped_source_cross_space_law_unique_exact_type",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.SourceDiffusion.unstopped_source_solution_exists",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.SourceModel.UnstoppedSourceSolutionExists",
+      "exact_command_and_body": "public theorem unstopped_source_solution_exists :\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (p : Parameters) (v : SourceInitial)\n    (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω)) (W : Ω → ContinuousPath),\n  IsFilteredBrownian μ F W →\n  ∃ X R I : Ω → ContinuousPath,IsUnstoppedSourceSolution p v μ F W X R I := by\n  exact CurieWeiss.Stochastic.ReflectedDiffusionResearch.generic_unstopped_source_exists",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.SourceDiffusion.unstopped_source_solution_pathwise_unique",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.SourceModel.UnstoppedSourceSolutionPathwiseUnique",
+      "exact_command_and_body": "public theorem unstopped_source_solution_pathwise_unique :\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (p : Parameters) (v : SourceInitial)\n    (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω)) (W : Ω → ContinuousPath),\n  IsFilteredBrownian μ F W →\n  ∀ X R I Y S J : Ω → ContinuousPath,\n  IsUnstoppedSourceSolution p v μ F W X R I → IsUnstoppedSourceSolution p v μ F W Y S J →\n  X=ᵐ[μ]Y ∧ R=ᵐ[μ]S ∧ I=ᵐ[μ]J := by\n  exact CurieWeiss.Stochastic.ReflectedDiffusionResearch.generic_unstopped_source_pathwise_unique_exact_type",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.SourceDiffusion.unstopped_source_solution_cross_space_law_unique",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.SourceModel.UnstoppedSourceSolutionCrossSpaceLawUnique",
+      "exact_command_and_body": "public theorem unstopped_source_solution_cross_space_law_unique :\n  ∀ {Ω₁ Ω₂ : Type*} [MeasurableSpace Ω₁] [MeasurableSpace Ω₂]\n    (p : Parameters) (v : SourceInitial)\n    (μ₁ : Measure Ω₁) [IsProbabilityMeasure μ₁]\n    (μ₂ : Measure Ω₂) [IsProbabilityMeasure μ₂]\n    (F₁ : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω₁))\n    (F₂ : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω₂))\n    (W₁ X₁ R₁ I₁ : Ω₁ → ContinuousPath) (W₂ X₂ R₂ I₂ : Ω₂ → ContinuousPath),\n  IsFilteredBrownian μ₁ F₁ W₁ → IsFilteredBrownian μ₂ F₂ W₂ →\n  IsUnstoppedSourceSolution p v μ₁ F₁ W₁ X₁ R₁ I₁ →\n  IsUnstoppedSourceSolution p v μ₂ F₂ W₂ X₂ R₂ I₂ → μ₁.map X₁=μ₂.map X₂ := by\n  exact CurieWeiss.Stochastic.ReflectedDiffusionResearch.generic_unstopped_source_cross_space_law_unique_exact_type",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.nearest_source_initial_mem",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.Main.NearestSourceInitialMem",
+      "exact_command_and_body": "public theorem nearest_source_initial_mem (p : Parameters) (i : Initial p) :\n    position p i.val ∈ Icc (-1:ℝ) 0 := by\n  exact paper_initial_mem p i",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.nearestSourceInitial",
+      "kind": "definition",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.Main.NearestSourceInitial",
+      "exact_command_and_body": "def nearestSourceInitial (p : Parameters) (i : Initial p) : SourceInitial :=\n  ⟨position p i.val,nearest_source_initial_mem p i⟩",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.stopped_first_hit_mean",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.Main.StoppedFirstHitMean",
+      "exact_command_and_body": "public theorem stopped_first_hit_mean\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω))\n    (W : Ω → ContinuousPath) (hW : IsFilteredBrownian μ F W)\n    (p : Parameters) (i : Initial p) (X R I : Ω → ContinuousPath)\n    (hSol : IsStoppedSourceSolution p (nearestSourceInitial p i) μ F W X R I) :\n    Measurable (fun ω : Ω => firstZeroHit (X ω)) ∧\n    (∀ᵐ ω : Ω ∂μ,firstZeroHit (X ω)≠∞) ∧\n    Integrable (fun ω : Ω => (firstZeroHit (X ω)).toReal) μ ∧\n    (∫ ω : Ω,(firstZeroHit (X ω)).toReal ∂μ)=GD p i := by\n  exact generic_stopped_source_actual_first_hit_MFPT μ F W hW p i X R I hSol",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.stopped_uniform_comparison_and_small_signal",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.Main.StoppedUniformComparisonAndSmallSignal",
+      "exact_command_and_body": "public theorem stopped_uniform_comparison_and_small_signal :\n    ∃ C c K0 : ℝ,0<C ∧ 0<c ∧ 1≤K0 ∧\n    (∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (F : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω))\n      (W : Ω → ContinuousPath) (p : Parameters) (i : Initial p) (X R I : Ω → ContinuousPath),\n      IsFilteredBrownian μ F W →\n      IsStoppedSourceSolution p (nearestSourceInitial p i) μ F W X R I →\n      K0≤K p →\n      0<(∫ ω : CurieWeiss.Stochastic.CTMC.Sample p,\n        (CurieWeiss.Stochastic.CTMC.firstHittingTime p ω).toReal\n          ∂CurieWeiss.Stochastic.CTMC.sampleLaw p i.val) ∧ 0<(∫ ω : Ω,(firstZeroHit (X ω)).toReal ∂μ) ∧\n      |Real.log ((∫ ω : CurieWeiss.Stochastic.CTMC.Sample p,\n        (CurieWeiss.Stochastic.CTMC.firstHittingTime p ω).toReal\n          ∂CurieWeiss.Stochastic.CTMC.sampleLaw p i.val)/(∫ ω : Ω,(firstZeroHit (X ω)).toReal ∂μ))-\n        (p.N:ℝ)*(wellU p-wellF p)|≤C*(1/(p.N:ℝ)+Real.exp (-c*K p)) ∧\n      |Real.log ((∫ ω : CurieWeiss.Stochastic.CTMC.Sample p,\n        (CurieWeiss.Stochastic.CTMC.firstHittingTime p ω).toReal\n          ∂CurieWeiss.Stochastic.CTMC.sampleLaw p i.val)/(∫ ω : Ω,(firstZeroHit (X ω)).toReal ∂μ))-\n        (p.N:ℝ)*CurieWeiss.limitingBarrierDifference (beta p) (s p)+\n        beta p*CurieWeiss.phaseResidual (beta p) (s p)|≤C*(1/(p.N:ℝ)+Real.exp (-c*K p)) ∧\n      |Real.log ((∫ ω : CurieWeiss.Stochastic.CTMC.Sample p,\n        (CurieWeiss.Stochastic.CTMC.firstHittingTime p ω).toReal\n          ∂CurieWeiss.Stochastic.CTMC.sampleLaw p i.val)/(∫ ω : Ω,(firstZeroHit (X ω)).toReal ∂μ))-(3/40:ℝ)*L p+\n        (27/200:ℝ)*p.delta*L p+(3/8:ℝ)*p.delta^4|≤\n          C*(p.delta^2*L p+p.delta^5+1/(p.N:ℝ)+Real.exp (-c*K p))) ∧\n    ∀ (p : ℕ → Parameters) (i : ∀ n : ℕ,Initial (p n))\n      (Ω : ℕ → Type*) [∀ n : ℕ,MeasurableSpace (Ω n)]\n      (μ : ∀ n : ℕ,Measure (Ω n)) [∀ n : ℕ,IsProbabilityMeasure (μ n)]\n      (F : ∀ n : ℕ,Filtration ℝ≥0 (inferInstance : MeasurableSpace (Ω n)))\n      (W X R I : ∀ n : ℕ,Ω n → ContinuousPath),\n      (∀ n : ℕ,IsFilteredBrownian (μ n) (F n) (W n)) →\n      (∀ n : ℕ,IsStoppedSourceSolution (p n)\n        (nearestSourceInitial (p n) (i n))\n        (μ n) (F n) (W n) (X n) (R n) (I n)) →\n      Tendsto (fun n => (p n).delta) atTop (𝓝 (0:ℝ)) →\n      Tendsto (fun n => K (p n)) atTop atTop →\n      let ratio : ℕ → ℝ := fun n => (∫ ω : CurieWeiss.Stochastic.CTMC.Sample (p n),\n        (CurieWeiss.Stochastic.CTMC.firstHittingTime (p n) ω).toReal\n          ∂CurieWeiss.Stochastic.CTMC.sampleLaw (p n) (i n).val)/(∫ ω : Ω n,(firstZeroHit (X n ω)).toReal ∂(μ n));\n      (Tendsto (fun n => (1/((p n).N:ℝ)+Real.exp (-c*K (p n)))/L (p n)) atTop (𝓝 (0:ℝ)) →\n        Tendsto (fun n => Real.log (ratio n)/L (p n)) atTop (𝓝 (3/40:ℝ)) ∧\n        (Tendsto (fun n => L (p n)) atTop (𝓝 (0:ℝ)) →\n          Tendsto (fun n => (ratio n-1)/L (p n)) atTop (𝓝 (3/40:ℝ)))) ∧\n      (Tendsto (fun n => K (p n)*L (p n)) atTop atTop →\n        Tendsto (fun n => (1/((p n).N:ℝ)+Real.exp (-c*K (p n)))/L (p n)) atTop (𝓝 (0:ℝ))) := by\n  obtain ⟨C,c,K0,hC,hc,hK0,hUniform,hScalar,hSeq⟩ :=\n    CurieWeiss.Hybrid.Deterministic.uniform_green_comparison_and_small_signal\n  refine ⟨C,c,K0,hC,hc,hK0,?_,?_⟩\n  · intro Ω inst μ instProb F W p i X R I hW hSol hLarge\n    rw [CurieWeiss.Stochastic.CTMC.jump_mean_equals_GJ,\n      (generic_stopped_source_actual_first_hit_MFPT μ F W hW p i X R I hSol).2.2.2]\n    exact hUniform p i hLarge\n  · intro p i Ω inst μ instProb F W X R I hW hSol hδ hK\n    dsimp only\n    have he (n : ℕ) : (∫ ω : CurieWeiss.Stochastic.CTMC.Sample (p n),\n        (CurieWeiss.Stochastic.CTMC.firstHittingTime (p n) ω).toReal\n          ∂CurieWeiss.Stochastic.CTMC.sampleLaw (p n) (i n).val)/(∫ ω : Ω n,(firstZeroHit (X n ω)).toReal ∂(μ n)) = GJ (p n) (i n)/GD (p n) (i n) := by\n      rw [CurieWeiss.Stochastic.CTMC.jump_mean_equals_GJ,\n        (generic_stopped_source_actual_first_hit_MFPT (μ n) (F n) (W n) (hW n)\n          (p n) (i n) (X n) (R n) (I n) (hSol n)).2.2.2]\n    simpa only [he] using hSeq p i hδ hK",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.stopped_q24",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.Main.StoppedQ24",
+      "exact_command_and_body": "public theorem stopped_q24 :\n    ∃ C K0 : ℝ,0<C ∧ 1≤K0 ∧\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (F : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω))\n      (W : Ω → ContinuousPath) (p : Parameters) (i : Initial p) (X R I : Ω → ContinuousPath),\n      IsFilteredBrownian μ F W →\n      IsStoppedSourceSolution p (nearestSourceInitial p i) μ F W X R I →\n      K0≤K p →\n      |Real.log ((∫ ω : CurieWeiss.Stochastic.CTMC.Sample p,\n        (CurieWeiss.Stochastic.CTMC.firstHittingTime p ω).toReal\n          ∂CurieWeiss.Stochastic.CTMC.sampleLaw p i.val)/(∫ ω : Ω,(firstZeroHit (X ω)).toReal ∂μ))-(3/40:ℝ)*L p|≤\n        C*(p.delta*L p+p.delta^4+1/K p) ∧\n      p.delta^4/L p=1/((p.N:ℝ)*p.delta) ∧\n      1/((p.N:ℝ)*p.delta)=p.delta/K p := by\n  obtain ⟨C,K0,hC,hK,hDet⟩ := CurieWeiss.Hybrid.Deterministic.green_q24\n  refine ⟨C,K0,hC,hK,?_⟩\n  intro Ω inst μ instProb F W p i X R I hW hSol hLarge\n  rw [CurieWeiss.Stochastic.CTMC.jump_mean_equals_GJ,\n    (generic_stopped_source_actual_first_hit_MFPT μ F W hW p i X R I hSol).2.2.2]\n  exact hDet p i hLarge",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.stopped_q25",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.Main.StoppedQ25",
+      "exact_command_and_body": "public theorem stopped_q25 :\n    ∃ C K0 : ℝ,0<C ∧ 1≤K0 ∧\n    (∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (F : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω))\n      (W : Ω → ContinuousPath) (p : Parameters) (i : Initial p) (X R I : Ω → ContinuousPath),\n      IsFilteredBrownian μ F W →\n      IsStoppedSourceSolution p (nearestSourceInitial p i) μ F W X R I →\n      K0≤K p →\n      |Real.log ((∫ ω : CurieWeiss.Stochastic.CTMC.Sample p,\n        (CurieWeiss.Stochastic.CTMC.firstHittingTime p ω).toReal\n          ∂CurieWeiss.Stochastic.CTMC.sampleLaw p i.val)/(∫ ω : Ω,(firstZeroHit (X ω)).toReal ∂μ))/L p-(3/40:ℝ)|≤\n        C*(p.delta+p.delta^4/L p+1/(K p*L p))) ∧\n    ∀ (p : ℕ → Parameters) (i : ∀ n : ℕ,Initial (p n))\n    (Ω : ℕ → Type*) [∀ n : ℕ,MeasurableSpace (Ω n)]\n    (μ : ∀ n : ℕ,Measure (Ω n)) [∀ n : ℕ,IsProbabilityMeasure (μ n)]\n    (F : ∀ n : ℕ,Filtration ℝ≥0 (inferInstance : MeasurableSpace (Ω n)))\n    (W X R I : ∀ n : ℕ,Ω n → ContinuousPath)\n    (hW : ∀ n : ℕ,IsFilteredBrownian (μ n) (F n) (W n))\n    (hSol : ∀ n : ℕ,IsStoppedSourceSolution (p n)\n      (nearestSourceInitial (p n) (i n))\n      (μ n) (F n) (W n) (X n) (R n) (I n))\n    (hδ : Tendsto (fun n => (p n).delta) atTop (𝓝 (0:ℝ)))\n    (hK : Tendsto (fun n => K (p n)) atTop atTop),\n    let ratio : ℕ → ℝ := fun n => (∫ ω : CurieWeiss.Stochastic.CTMC.Sample (p n),\n        (CurieWeiss.Stochastic.CTMC.firstHittingTime (p n) ω).toReal\n          ∂CurieWeiss.Stochastic.CTMC.sampleLaw (p n) (i n).val)/(∫ ω : Ω n,(firstZeroHit (X n ω)).toReal ∂(μ n));\n    (Tendsto (fun n => L (p n)) atTop (𝓝 (0:ℝ)) →\n      Tendsto (fun n => Real.log (ratio n)) atTop (𝓝 (0:ℝ)) ∧\n      Tendsto ratio atTop (𝓝 (1:ℝ))) ∧\n    (∀ ell : ℝ,0<ell → Tendsto (fun n => L (p n)) atTop (𝓝 ell) →\n      Tendsto (fun n => Real.log (ratio n)) atTop (𝓝 ((3/40:ℝ)*ell)) ∧\n      Tendsto ratio atTop (𝓝 (Real.exp ((3/40:ℝ)*ell)))) ∧\n    (Tendsto (fun n => L (p n)) atTop atTop →\n      Tendsto (fun n => Real.log (ratio n)/L (p n)) atTop (𝓝 (3/40:ℝ)) ∧\n      Tendsto (fun n => Real.log (ratio n)) atTop atTop ∧\n      Tendsto ratio atTop atTop) := by\n  obtain ⟨C,K0,hC,hK0,hUniform,hSeq⟩ := CurieWeiss.Hybrid.Deterministic.green_q25\n  refine ⟨C,K0,hC,hK0,?_,?_⟩\n  · intro Ω inst μ instProb F W p i X R I hW hSol hLarge\n    rw [CurieWeiss.Stochastic.CTMC.jump_mean_equals_GJ,\n      (generic_stopped_source_actual_first_hit_MFPT μ F W hW p i X R I hSol).2.2.2]\n    exact hUniform p i hLarge\n  · intro p i Ω inst μ instProb F W X R I hW hSol hδ hK\n    simpa only [nearestSourceInitial,actualJumpMFPT,actualDiffusionMFPT] using\n      actual_MFPT_three_crossover_regimes p i Ω μ F W X R I hW hSol hδ hK",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.stopped_eventual_lower_bounds",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.Main.StoppedEventualLowerBounds",
+      "exact_command_and_body": "public theorem stopped_eventual_lower_bounds :\n  ∀ (p : ℕ → Parameters) (i : ∀ n : ℕ,Initial (p n))\n    (Ω : ℕ → Type*) [∀ n : ℕ,MeasurableSpace (Ω n)]\n    (μ : ∀ n : ℕ,Measure (Ω n)) [∀ n : ℕ,IsProbabilityMeasure (μ n)]\n    (F : ∀ n : ℕ,Filtration ℝ≥0 (inferInstance : MeasurableSpace (Ω n)))\n    (W X R I : ∀ n : ℕ,Ω n → ContinuousPath),\n    (∀ n : ℕ,IsFilteredBrownian (μ n) (F n) (W n)) →\n    (∀ n : ℕ,IsStoppedSourceSolution (p n) (nearestSourceInitial (p n) (i n))\n      (μ n) (F n) (W n) (X n) (R n) (I n)) →\n    Tendsto (fun n => (p n).delta) atTop (𝓝 (0:ℝ)) →\n    Tendsto (fun n => K (p n)) atTop atTop →\n    let ratio : ℕ → ℝ := fun n => (∫ ω : CurieWeiss.Stochastic.CTMC.Sample (p n), (CurieWeiss.Stochastic.CTMC.firstHittingTime (p n) ω).toReal ∂CurieWeiss.Stochastic.CTMC.sampleLaw (p n) (i n).val)/(∫ ω : Ω n,(firstZeroHit (X n ω)).toReal ∂(μ n));\n    ∀ ε : ℝ,0<ε → ∀ᶠ n in atTop,\n      -ε≤Real.log (ratio n) ∧ 1-ε≤ratio n := by\n  intro p i Ω inst μ instProb F W X R I hW hSol hδ hK\n  dsimp only\n  have he (n : ℕ) : (∫ ω : CurieWeiss.Stochastic.CTMC.Sample (p n),\n      (CurieWeiss.Stochastic.CTMC.firstHittingTime (p n) ω).toReal\n        ∂CurieWeiss.Stochastic.CTMC.sampleLaw (p n) (i n).val)/(∫ ω : Ω n,(firstZeroHit (X n ω)).toReal ∂(μ n)) = GJ (p n) (i n)/GD (p n) (i n) := by\n    rw [CurieWeiss.Stochastic.CTMC.jump_mean_equals_GJ,\n      (generic_stopped_source_actual_first_hit_MFPT (μ n) (F n) (W n) (hW n)\n        (p n) (i n) (X n) (R n) (I n) (hSol n)).2.2.2]\n  simpa only [he] using CurieWeiss.Hybrid.Deterministic.green_eventual_lower_bounds p i hδ hK",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.stopped_physical_barrier_log_comparison",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.Main.StoppedPhysicalBarrierLogComparison",
+      "exact_command_and_body": "public theorem stopped_physical_barrier_log_comparison :\n  ∃ C c K0 : ℝ,0<C ∧ 0<c ∧ 1≤K0 ∧\n  ∀ p : Parameters,K0≤K p →\n    (∃! r : ℝ,0<r ∧ r<1 ∧ CurieWeiss.effectiveTanh p.N (beta p) r=r) ∧\n    ∀ r : ℝ,0<r → r<1 → CurieWeiss.effectiveTanh p.N (beta p) r=r →\n    ∀ (i : Initial p) {Ω : Type*} [MeasurableSpace Ω]\n      (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (F : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω))\n      (W X R I : Ω → ContinuousPath),\n      IsFilteredBrownian μ F W →\n      IsStoppedSourceSolution p (nearestSourceInitial p i) μ F W X R I →\n      0<(∫ ω : CurieWeiss.Stochastic.CTMC.Sample p, (CurieWeiss.Stochastic.CTMC.firstHittingTime p ω).toReal ∂CurieWeiss.Stochastic.CTMC.sampleLaw p i.val) ∧ 0<(∫ ω : Ω,(firstZeroHit (X ω)).toReal ∂μ) ∧\n      |Real.log ((∫ ω : CurieWeiss.Stochastic.CTMC.Sample p, (CurieWeiss.Stochastic.CTMC.firstHittingTime p ω).toReal ∂CurieWeiss.Stochastic.CTMC.sampleLaw p i.val)/(∫ ω : Ω,(firstZeroHit (X ω)).toReal ∂μ))-(p.N:ℝ)*\n        (CurieWeiss.exactPotential p.N (beta p) r-wellF p)+\n        Real.log (Real.cosh (beta p*s p))|≤C*(1/(p.N:ℝ)+Real.exp (-c*K p)) := by\n  obtain ⟨C,c,K0,hC,hc,hK0,hDet⟩ :=\n    CurieWeiss.Hybrid.Deterministic.physical_green_barrier_comparison\n  refine ⟨C,c,K0,hC,hc,hK0,?_⟩\n  intro p hLarge\n  obtain ⟨hUnique,hComp⟩ := hDet p hLarge\n  refine ⟨hUnique,?_⟩\n  intro r hr0 hr1 hRoot i Ω inst μ instProb F W X R I hW hSol\n  rw [CurieWeiss.Stochastic.CTMC.jump_mean_equals_GJ,\n    (generic_stopped_source_actual_first_hit_MFPT μ F W hW p i X R I hSol).2.2.2]\n  exact hComp r hr0 hr1 hRoot i",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.stopped_quartic_path_example",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.Main.StoppedQuarticPathExample",
+      "exact_command_and_body": "public theorem stopped_quartic_path_example :\n  (∃ p : ℕ → Parameters,\n    Tendsto (fun n => ((p n).N:ℝ)) atTop atTop ∧\n    ∀ n : ℕ,(p n).delta=Real.rpow ((p n).N:ℝ) (-(1/4:ℝ))) ∧\n  ∀ (p : ℕ → Parameters) (i : ∀ n : ℕ,Initial (p n))\n    (Ω : ℕ → Type*) [∀ n : ℕ,MeasurableSpace (Ω n)]\n    (μ : ∀ n : ℕ,Measure (Ω n)) [∀ n : ℕ,IsProbabilityMeasure (μ n)]\n    (F : ∀ n : ℕ,Filtration ℝ≥0 (inferInstance : MeasurableSpace (Ω n)))\n    (W X R I : ∀ n : ℕ,Ω n → ContinuousPath),\n    (∀ n : ℕ,IsFilteredBrownian (μ n) (F n) (W n)) →\n    (∀ n : ℕ,IsStoppedSourceSolution (p n) (nearestSourceInitial (p n) (i n))\n      (μ n) (F n) (W n) (X n) (R n) (I n)) →\n    Tendsto (fun n => ((p n).N:ℝ)) atTop atTop →\n    (∀ n : ℕ,(p n).delta=Real.rpow ((p n).N:ℝ) (-(1/4:ℝ))) →\n    (∀ᶠ n in atTop,∃ r : ℝ,0<r ∧ r<1 ∧ CurieWeiss.effectiveTanh (p n).N (beta (p n)) r=r) ∧\n    ∀ r : ℕ → ℝ,\n      (∀ᶠ n in atTop,0<r n ∧ r n<1 ∧ CurieWeiss.effectiveTanh (p n).N (beta (p n)) (r n)=r n) →\n      Tendsto (fun n => (CurieWeiss.exactPotential (p n).N (beta (p n)) (r n)-wellF (p n))/(p n).delta^5)\n        atTop (𝓝 (63/40:ℝ)) ∧\n      Tendsto (fun n => (∫ ω : CurieWeiss.Stochastic.CTMC.Sample (p n), (CurieWeiss.Stochastic.CTMC.firstHittingTime (p n) ω).toReal ∂CurieWeiss.Stochastic.CTMC.sampleLaw (p n) (i n).val)/(∫ ω : Ω n,(firstZeroHit (X n ω)).toReal ∂(μ n))) atTop (𝓝 (1:ℝ)) := by\n  obtain ⟨hExists,hExample⟩ := CurieWeiss.Hybrid.Deterministic.quartic_path_example\n  refine ⟨hExists,?_⟩\n  intro p i Ω inst μ instProb F W X R I hW hSol hN hQuartic\n  have he (n : ℕ) : (∫ ω : CurieWeiss.Stochastic.CTMC.Sample (p n),\n      (CurieWeiss.Stochastic.CTMC.firstHittingTime (p n) ω).toReal\n        ∂CurieWeiss.Stochastic.CTMC.sampleLaw (p n) (i n).val)/(∫ ω : Ω n,(firstZeroHit (X n ω)).toReal ∂(μ n)) = GJ (p n) (i n)/GD (p n) (i n) := by\n    rw [CurieWeiss.Stochastic.CTMC.jump_mean_equals_GJ,\n      (generic_stopped_source_actual_first_hit_MFPT (μ n) (F n) (W n) (hW n)\n        (p n) (i n) (X n) (R n) (I n) (hSol n)).2.2.2]\n  simpa only [he] using hExample p i hN hQuartic",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.unstopped_first_hit_mean",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.Main.UnstoppedFirstHitMean",
+      "exact_command_and_body": "public theorem unstopped_first_hit_mean\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω))\n    (W : Ω → ContinuousPath) (hW : IsFilteredBrownian μ F W)\n    (p : Parameters) (i : Initial p) (X R I : Ω → ContinuousPath)\n    (hSol : IsUnstoppedSourceSolution p (nearestSourceInitial p i) μ F W X R I) :\n    Measurable (fun ω : Ω => firstZeroHit (X ω)) ∧\n    (∀ᵐ ω : Ω ∂μ,firstZeroHit (X ω)≠∞) ∧\n    Integrable (fun ω : Ω => (firstZeroHit (X ω)).toReal) μ ∧\n    (∫ ω : Ω,(firstZeroHit (X ω)).toReal ∂μ)=GD p i := by\n  exact CurieWeiss.Stochastic.ReflectedDiffusionResearch.actual_global_first_hit_mean μ F W hW p i X R I hSol",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.unstopped_uniform_comparison_and_small_signal",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.Main.UnstoppedUniformComparisonAndSmallSignal",
+      "exact_command_and_body": "public theorem unstopped_uniform_comparison_and_small_signal :\n    ∃ C c K0 : ℝ,0<C ∧ 0<c ∧ 1≤K0 ∧\n    (∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (F : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω))\n      (W : Ω → ContinuousPath) (p : Parameters) (i : Initial p) (X R I : Ω → ContinuousPath),\n      IsFilteredBrownian μ F W →\n      IsUnstoppedSourceSolution p (nearestSourceInitial p i) μ F W X R I →\n      K0≤K p →\n      0<(∫ ω : CurieWeiss.Stochastic.CTMC.Sample p,\n        (CurieWeiss.Stochastic.CTMC.firstHittingTime p ω).toReal\n          ∂CurieWeiss.Stochastic.CTMC.sampleLaw p i.val) ∧ 0<(∫ ω : Ω,(firstZeroHit (X ω)).toReal ∂μ) ∧\n      |Real.log ((∫ ω : CurieWeiss.Stochastic.CTMC.Sample p,\n        (CurieWeiss.Stochastic.CTMC.firstHittingTime p ω).toReal\n          ∂CurieWeiss.Stochastic.CTMC.sampleLaw p i.val)/(∫ ω : Ω,(firstZeroHit (X ω)).toReal ∂μ))-\n        (p.N:ℝ)*(wellU p-wellF p)|≤C*(1/(p.N:ℝ)+Real.exp (-c*K p)) ∧\n      |Real.log ((∫ ω : CurieWeiss.Stochastic.CTMC.Sample p,\n        (CurieWeiss.Stochastic.CTMC.firstHittingTime p ω).toReal\n          ∂CurieWeiss.Stochastic.CTMC.sampleLaw p i.val)/(∫ ω : Ω,(firstZeroHit (X ω)).toReal ∂μ))-\n        (p.N:ℝ)*CurieWeiss.limitingBarrierDifference (beta p) (s p)+\n        beta p*CurieWeiss.phaseResidual (beta p) (s p)|≤C*(1/(p.N:ℝ)+Real.exp (-c*K p)) ∧\n      |Real.log ((∫ ω : CurieWeiss.Stochastic.CTMC.Sample p,\n        (CurieWeiss.Stochastic.CTMC.firstHittingTime p ω).toReal\n          ∂CurieWeiss.Stochastic.CTMC.sampleLaw p i.val)/(∫ ω : Ω,(firstZeroHit (X ω)).toReal ∂μ))-(3/40:ℝ)*L p+\n        (27/200:ℝ)*p.delta*L p+(3/8:ℝ)*p.delta^4|≤\n          C*(p.delta^2*L p+p.delta^5+1/(p.N:ℝ)+Real.exp (-c*K p))) ∧\n    ∀ (p : ℕ → Parameters) (i : ∀ n : ℕ,Initial (p n))\n      (Ω : ℕ → Type*) [∀ n : ℕ,MeasurableSpace (Ω n)]\n      (μ : ∀ n : ℕ,Measure (Ω n)) [∀ n : ℕ,IsProbabilityMeasure (μ n)]\n      (F : ∀ n : ℕ,Filtration ℝ≥0 (inferInstance : MeasurableSpace (Ω n)))\n      (W X R I : ∀ n : ℕ,Ω n → ContinuousPath),\n      (∀ n : ℕ,IsFilteredBrownian (μ n) (F n) (W n)) →\n      (∀ n : ℕ,IsUnstoppedSourceSolution (p n)\n        (nearestSourceInitial (p n) (i n))\n        (μ n) (F n) (W n) (X n) (R n) (I n)) →\n      Tendsto (fun n => (p n).delta) atTop (𝓝 (0:ℝ)) →\n      Tendsto (fun n => K (p n)) atTop atTop →\n      let ratio : ℕ → ℝ := fun n => (∫ ω : CurieWeiss.Stochastic.CTMC.Sample (p n),\n        (CurieWeiss.Stochastic.CTMC.firstHittingTime (p n) ω).toReal\n          ∂CurieWeiss.Stochastic.CTMC.sampleLaw (p n) (i n).val)/(∫ ω : Ω n,(firstZeroHit (X n ω)).toReal ∂(μ n));\n      (Tendsto (fun n => (1/((p n).N:ℝ)+Real.exp (-c*K (p n)))/L (p n)) atTop (𝓝 (0:ℝ)) →\n        Tendsto (fun n => Real.log (ratio n)/L (p n)) atTop (𝓝 (3/40:ℝ)) ∧\n        (Tendsto (fun n => L (p n)) atTop (𝓝 (0:ℝ)) →\n          Tendsto (fun n => (ratio n-1)/L (p n)) atTop (𝓝 (3/40:ℝ)))) ∧\n      (Tendsto (fun n => K (p n)*L (p n)) atTop atTop →\n        Tendsto (fun n => (1/((p n).N:ℝ)+Real.exp (-c*K (p n)))/L (p n)) atTop (𝓝 (0:ℝ))) := by\n  simpa only [nearestSourceInitial] using\n    CurieWeiss.Stochastic.ReflectedDiffusionResearch.actual_global_uniform_comparison_and_small_signal",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.unstopped_q24",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.Main.UnstoppedQ24",
+      "exact_command_and_body": "public theorem unstopped_q24 :\n    ∃ C K0 : ℝ,0<C ∧ 1≤K0 ∧\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (F : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω))\n      (W : Ω → ContinuousPath) (p : Parameters) (i : Initial p) (X R I : Ω → ContinuousPath),\n      IsFilteredBrownian μ F W →\n      IsUnstoppedSourceSolution p (nearestSourceInitial p i) μ F W X R I →\n      K0≤K p →\n      |Real.log ((∫ ω : CurieWeiss.Stochastic.CTMC.Sample p,\n        (CurieWeiss.Stochastic.CTMC.firstHittingTime p ω).toReal\n          ∂CurieWeiss.Stochastic.CTMC.sampleLaw p i.val)/(∫ ω : Ω,(firstZeroHit (X ω)).toReal ∂μ))-(3/40:ℝ)*L p|≤\n        C*(p.delta*L p+p.delta^4+1/K p) ∧\n      p.delta^4/L p=1/((p.N:ℝ)*p.delta) ∧\n      1/((p.N:ℝ)*p.delta)=p.delta/K p := by\n  simpa only [nearestSourceInitial] using\n    CurieWeiss.Stochastic.ReflectedDiffusionResearch.actual_global_q24",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.unstopped_q25",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.Main.UnstoppedQ25",
+      "exact_command_and_body": "public theorem unstopped_q25 :\n    ∃ C K0 : ℝ,0<C ∧ 1≤K0 ∧\n    (∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (F : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω))\n      (W : Ω → ContinuousPath) (p : Parameters) (i : Initial p) (X R I : Ω → ContinuousPath),\n      IsFilteredBrownian μ F W →\n      IsUnstoppedSourceSolution p (nearestSourceInitial p i) μ F W X R I →\n      K0≤K p →\n      |Real.log ((∫ ω : CurieWeiss.Stochastic.CTMC.Sample p,\n        (CurieWeiss.Stochastic.CTMC.firstHittingTime p ω).toReal\n          ∂CurieWeiss.Stochastic.CTMC.sampleLaw p i.val)/(∫ ω : Ω,(firstZeroHit (X ω)).toReal ∂μ))/L p-(3/40:ℝ)|≤\n        C*(p.delta+p.delta^4/L p+1/(K p*L p))) ∧\n    ∀ (p : ℕ → Parameters) (i : ∀ n : ℕ,Initial (p n))\n    (Ω : ℕ → Type*) [∀ n : ℕ,MeasurableSpace (Ω n)]\n    (μ : ∀ n : ℕ,Measure (Ω n)) [∀ n : ℕ,IsProbabilityMeasure (μ n)]\n    (F : ∀ n : ℕ,Filtration ℝ≥0 (inferInstance : MeasurableSpace (Ω n)))\n    (W X R I : ∀ n : ℕ,Ω n → ContinuousPath)\n    (hW : ∀ n : ℕ,IsFilteredBrownian (μ n) (F n) (W n))\n    (hSol : ∀ n : ℕ,IsUnstoppedSourceSolution (p n)\n      (nearestSourceInitial (p n) (i n))\n      (μ n) (F n) (W n) (X n) (R n) (I n))\n    (hδ : Tendsto (fun n => (p n).delta) atTop (𝓝 (0:ℝ)))\n    (hK : Tendsto (fun n => K (p n)) atTop atTop),\n    let ratio : ℕ → ℝ := fun n => (∫ ω : CurieWeiss.Stochastic.CTMC.Sample (p n),\n        (CurieWeiss.Stochastic.CTMC.firstHittingTime (p n) ω).toReal\n          ∂CurieWeiss.Stochastic.CTMC.sampleLaw (p n) (i n).val)/(∫ ω : Ω n,(firstZeroHit (X n ω)).toReal ∂(μ n));\n    (Tendsto (fun n => L (p n)) atTop (𝓝 (0:ℝ)) →\n      Tendsto (fun n => Real.log (ratio n)) atTop (𝓝 (0:ℝ)) ∧\n      Tendsto ratio atTop (𝓝 (1:ℝ))) ∧\n    (∀ ell : ℝ,0<ell → Tendsto (fun n => L (p n)) atTop (𝓝 ell) →\n      Tendsto (fun n => Real.log (ratio n)) atTop (𝓝 ((3/40:ℝ)*ell)) ∧\n      Tendsto ratio atTop (𝓝 (Real.exp ((3/40:ℝ)*ell)))) ∧\n    (Tendsto (fun n => L (p n)) atTop atTop →\n      Tendsto (fun n => Real.log (ratio n)/L (p n)) atTop (𝓝 (3/40:ℝ)) ∧\n      Tendsto (fun n => Real.log (ratio n)) atTop atTop ∧\n      Tendsto ratio atTop atTop) := by\n  simpa only [nearestSourceInitial] using\n    CurieWeiss.Stochastic.ReflectedDiffusionResearch.actual_global_q25",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.unstopped_eventual_lower_bounds",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.Main.UnstoppedEventualLowerBounds",
+      "exact_command_and_body": "public theorem unstopped_eventual_lower_bounds :\n  ∀ (p : ℕ → Parameters) (i : ∀ n : ℕ,Initial (p n))\n    (Ω : ℕ → Type*) [∀ n : ℕ,MeasurableSpace (Ω n)]\n    (μ : ∀ n : ℕ,Measure (Ω n)) [∀ n : ℕ,IsProbabilityMeasure (μ n)]\n    (F : ∀ n : ℕ,Filtration ℝ≥0 (inferInstance : MeasurableSpace (Ω n)))\n    (W X R I : ∀ n : ℕ,Ω n → ContinuousPath),\n    (∀ n : ℕ,IsFilteredBrownian (μ n) (F n) (W n)) →\n    (∀ n : ℕ,IsUnstoppedSourceSolution (p n) (nearestSourceInitial (p n) (i n))\n      (μ n) (F n) (W n) (X n) (R n) (I n)) →\n    Tendsto (fun n => (p n).delta) atTop (𝓝 (0:ℝ)) →\n    Tendsto (fun n => K (p n)) atTop atTop →\n    let ratio : ℕ → ℝ := fun n => (∫ ω : CurieWeiss.Stochastic.CTMC.Sample (p n), (CurieWeiss.Stochastic.CTMC.firstHittingTime (p n) ω).toReal ∂CurieWeiss.Stochastic.CTMC.sampleLaw (p n) (i n).val)/(∫ ω : Ω n,(firstZeroHit (X n ω)).toReal ∂(μ n));\n    ∀ ε : ℝ,0<ε → ∀ᶠ n in atTop,\n      -ε≤Real.log (ratio n) ∧ 1-ε≤ratio n := by\n  simpa only [nearestSourceInitial] using\n    CurieWeiss.Stochastic.ReflectedDiffusionResearch.actual_global_eventual_lower_bounds",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.unstopped_physical_barrier_log_comparison",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.Main.UnstoppedPhysicalBarrierLogComparison",
+      "exact_command_and_body": "public theorem unstopped_physical_barrier_log_comparison :\n  ∃ C c K0 : ℝ,0<C ∧ 0<c ∧ 1≤K0 ∧\n  ∀ p : Parameters,K0≤K p →\n    (∃! r : ℝ,0<r ∧ r<1 ∧ CurieWeiss.effectiveTanh p.N (beta p) r=r) ∧\n    ∀ r : ℝ,0<r → r<1 → CurieWeiss.effectiveTanh p.N (beta p) r=r →\n    ∀ (i : Initial p) {Ω : Type*} [MeasurableSpace Ω]\n      (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (F : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω))\n      (W X R I : Ω → ContinuousPath),\n      IsFilteredBrownian μ F W →\n      IsUnstoppedSourceSolution p (nearestSourceInitial p i) μ F W X R I →\n      0<(∫ ω : CurieWeiss.Stochastic.CTMC.Sample p, (CurieWeiss.Stochastic.CTMC.firstHittingTime p ω).toReal ∂CurieWeiss.Stochastic.CTMC.sampleLaw p i.val) ∧ 0<(∫ ω : Ω,(firstZeroHit (X ω)).toReal ∂μ) ∧\n      |Real.log ((∫ ω : CurieWeiss.Stochastic.CTMC.Sample p, (CurieWeiss.Stochastic.CTMC.firstHittingTime p ω).toReal ∂CurieWeiss.Stochastic.CTMC.sampleLaw p i.val)/(∫ ω : Ω,(firstZeroHit (X ω)).toReal ∂μ))-(p.N:ℝ)*\n        (CurieWeiss.exactPotential p.N (beta p) r-wellF p)+\n        Real.log (Real.cosh (beta p*s p))|≤C*(1/(p.N:ℝ)+Real.exp (-c*K p)) := by\n  simpa only [nearestSourceInitial] using\n    CurieWeiss.Stochastic.ReflectedDiffusionResearch.actual_global_physical_barrier_log_comparison",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.unstopped_quartic_path_example",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.Main.UnstoppedQuarticPathExample",
+      "exact_command_and_body": "public theorem unstopped_quartic_path_example :\n  (∃ p : ℕ → Parameters,\n    Tendsto (fun n => ((p n).N:ℝ)) atTop atTop ∧\n    ∀ n : ℕ,(p n).delta=Real.rpow ((p n).N:ℝ) (-(1/4:ℝ))) ∧\n  ∀ (p : ℕ → Parameters) (i : ∀ n : ℕ,Initial (p n))\n    (Ω : ℕ → Type*) [∀ n : ℕ,MeasurableSpace (Ω n)]\n    (μ : ∀ n : ℕ,Measure (Ω n)) [∀ n : ℕ,IsProbabilityMeasure (μ n)]\n    (F : ∀ n : ℕ,Filtration ℝ≥0 (inferInstance : MeasurableSpace (Ω n)))\n    (W X R I : ∀ n : ℕ,Ω n → ContinuousPath),\n    (∀ n : ℕ,IsFilteredBrownian (μ n) (F n) (W n)) →\n    (∀ n : ℕ,IsUnstoppedSourceSolution (p n) (nearestSourceInitial (p n) (i n))\n      (μ n) (F n) (W n) (X n) (R n) (I n)) →\n    Tendsto (fun n => ((p n).N:ℝ)) atTop atTop →\n    (∀ n : ℕ,(p n).delta=Real.rpow ((p n).N:ℝ) (-(1/4:ℝ))) →\n    (∀ᶠ n in atTop,∃ r : ℝ,0<r ∧ r<1 ∧ CurieWeiss.effectiveTanh (p n).N (beta (p n)) r=r) ∧\n    ∀ r : ℕ → ℝ,\n      (∀ᶠ n in atTop,0<r n ∧ r n<1 ∧ CurieWeiss.effectiveTanh (p n).N (beta (p n)) (r n)=r n) →\n      Tendsto (fun n => (CurieWeiss.exactPotential (p n).N (beta (p n)) (r n)-wellF (p n))/(p n).delta^5)\n        atTop (𝓝 (63/40:ℝ)) ∧\n      Tendsto (fun n => (∫ ω : CurieWeiss.Stochastic.CTMC.Sample (p n), (CurieWeiss.Stochastic.CTMC.firstHittingTime (p n) ω).toReal ∂CurieWeiss.Stochastic.CTMC.sampleLaw (p n) (i n).val)/(∫ ω : Ω n,(firstZeroHit (X n ω)).toReal ∂(μ n))) atTop (𝓝 (1:ℝ)) := by\n  simpa only [nearestSourceInitial] using\n    CurieWeiss.Stochastic.ReflectedDiffusionResearch.actual_global_quartic_path_example",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Manuscript.manuscript_marginal_comparison",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.Manuscript.ManuscriptMarginalComparison",
+      "exact_command_and_body": "public theorem manuscript_marginal_comparison :\n    ∃ C c a K0 : ℝ, 0 < C ∧ 0 < c ∧ 0 < a ∧ 1 ≤ K0 ∧\n      ∀ (p : Parameters) (i : Initial p), K0 ≤ K p →\n      let WJc := Real.exp ((p.N : ℝ) * wellF p) * WJ p\n      let WDc := Real.exp ((p.N : ℝ) * wellU p) * WD p\n      |WJc / WDc - 1| ≤ C * (1 / (p.N : ℝ) + Real.exp (-c * K p)) ∧\n      |RJ p i / RD p i - 1| ≤ C / (p.N : ℝ) ∧\n      a * w p ≤ WJc ∧ WJc ≤ C * w p ∧\n      a * w p ≤ WDc ∧ WDc ≤ C * w p ∧\n      a * (p.N : ℝ) * w p ≤ RJ p i ∧ RJ p i ≤ C * (p.N : ℝ) * w p ∧\n      a * (p.N : ℝ) * w p ≤ RD p i ∧ RD p i ≤ C * (p.N : ℝ) * w p := by\n  exact CurieWeiss.Stochastic.VerificationSupport.ManuscriptMarginalComparison.actual_source_exact_marginal_comparison",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Manuscript.manuscript_common_envelopes",
+      "kind": "theorem",
+      "module": "CurieWeiss.Stochastic.CertifiedCloseout.Manuscript.ManuscriptCommonEnvelopes",
+      "exact_command_and_body": "public theorem manuscript_common_envelopes :\n    ∃ C c K0 : ℝ, 0 < C ∧ 0 < c ∧ 1 ≤ K0 ∧\n      ∀ (p : CurieWeiss.Physical.Parameters)\n        (i : CurieWeiss.Physical.Initial p),\n      K0 ≤ CurieWeiss.Physical.K p →\n      ∀ Φ : ℝ → ℝ,\n      (Φ = CurieWeiss.entropyPotential (CurieWeiss.Physical.beta p) ∨\n        Φ = (fun x : ℝ => ∫ y in (0 : ℝ)..x,\n          CurieWeiss.reducedSlope (CurieWeiss.Physical.beta p) y)) →\n      (∀ x : ℝ, -1 ≤ x → x ≤ 0 →\n        c * p.delta * (x + CurieWeiss.Physical.s p) ^ 2 ≤\n          Φ x - Φ (CurieWeiss.Physical.s p)) ∧\n      (∀ x : ℝ, CurieWeiss.Physical.position p i.val ≤ x → x ≤ 0 →\n        c * p.delta * x ^ 2 ≤ -Φ x ∧ -Φ x ≤ C * p.delta * x ^ 2) ∧\n      (∀ x : ℝ, -1 ≤ x → x ≤ -(1 / 2 : ℝ) →\n        c ≤ Φ x - Φ (CurieWeiss.Physical.s p)) ∧\n      (∀ x : ℝ, |x + CurieWeiss.Physical.s p| ≤ CurieWeiss.Physical.w p →\n        Φ x - Φ (CurieWeiss.Physical.s p) ≤ C / (p.N : ℝ)) := by\n  exact CurieWeiss.Stochastic.ReflectedDiffusionResearch.actual_source_exact_common_envelopes",
+      "runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    }
+  ],
+  "claim_groups": [
+    {
+      "id": "model",
+      "source_labels": [],
+      "source_lines": [
+        35,
+        62
+      ],
+      "statement_and_scope": "Exact source model: N positive even; delta in (0,.01]; beta=1+delta; each spin has rate one; xk=-1+2k/N. Exact lambda/mu and moment-matched B=2(lambda-mu)/N, a=2(lambda+mu)/N, sigma=sqrt(2a/N), reflection at -1, killing at 0. All nearest grid ties to -s retained.",
+      "kind": "DEFINITION",
+      "public_declarations": [
+        "CurieWeiss.Stochastic.CTMC.initial_generator",
+        "CurieWeiss.Stochastic.CTMC.paths_cadlag"
+      ],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "barrier-definitions",
+      "source_labels": [],
+      "source_lines": [
+        64,
+        73
+      ],
+      "statement_and_scope": "Entropy F with 0log0 convention; V_N=-integral B/a; V_infty=integral tanh(f); D_infty=V_infty(s)-F(s); B_delta=integral t*tanh(f)^2, beta and positive root exact.",
+      "kind": "DEFINITION",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "thm:uniform-comparison",
+      "source_labels": [
+        "thm:uniform-comparison"
+      ],
+      "source_lines": [
+        75,
+        88
+      ],
+      "statement_and_scope": "There exist joint numerical C,c,K0>0 before arbitrary physical N,delta and all nearest i, K>=K0: genuine means finite positive and |log(TJ/TD)-N D_infty+beta B_delta|<=C(1/N+exp(-cK)); same C controls |D_infty-3delta^5/40+27delta^6/200|<=Cdelta^7 and |B_delta-3delta^4/8|<=Cdelta^5.",
+      "kind": "MIXED",
+      "public_declarations": [
+        "CurieWeiss.Stochastic.ActualMFPT.stopped_uniform_comparison_and_small_signal",
+        "CurieWeiss.Stochastic.ActualMFPT.unstopped_uniform_comparison_and_small_signal",
+        "CurieWeiss.Hybrid.Deterministic.uniform_scalar_expansions"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "cor:crossover",
+      "source_labels": [
+        "cor:crossover"
+      ],
+      "source_lines": [
+        89,
+        93
+      ],
+      "statement_and_scope": "For every admissible sequence delta->0+, K->infty and every nearest start, L=Ndelta^5: L->0 gives TJ/TD->1; L->ell>0 gives ratio->exp(3ell/40); L->infty gives logratio/L->3/40 and ratio->infty.",
+      "kind": "MIXED",
+      "public_declarations": [
+        "CurieWeiss.Stochastic.ActualMFPT.stopped_q25",
+        "CurieWeiss.Stochastic.ActualMFPT.unstopped_q25"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "thm:uniform-comparison"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "cor:small-signal",
+      "source_labels": [
+        "cor:small-signal"
+      ],
+      "source_lines": [
+        94,
+        99
+      ],
+      "statement_and_scope": "Same joint regime and same c as the uniform theorem, with L->0 and (1/N+exp(-cK))/L->0: both logratio/L and (ratio-1)/L ->3/40.",
+      "kind": "MIXED",
+      "public_declarations": [
+        "CurieWeiss.Stochastic.ActualMFPT.stopped_uniform_comparison_and_small_signal",
+        "CurieWeiss.Stochastic.ActualMFPT.unstopped_uniform_comparison_and_small_signal"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "thm:uniform-comparison"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "exact-Green-representations",
+      "source_labels": [
+        "sec:green",
+        "eq:jump-green",
+        "eq:diffusion-green"
+      ],
+      "source_lines": [
+        100,
+        108
+      ],
+      "statement_and_scope": "Exact unnormalized birth-death Green sum GJ=sum r_k sum_{j<=k}pi_j and exact diffusion double integral GD=N integral exp(NV) integral a^-1 exp(-NV), with left reflecting boundary and target0.",
+      "kind": "MIXED",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "model"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "actual-MFPT-and-finiteness",
+      "source_labels": [],
+      "source_lines": [
+        109,
+        134
+      ],
+      "statement_and_scope": "Genuine CTMC and reflected diffusion first hitting times have finite expectations GJ and GD at all prescribed nearest-grid starts; means are strictly positive in the large-K comparison domain. Backward calculus is generic in the initial coordinate, but the arbitrary-v stochastic expectation generalization in the source paragraph is not separately formalized.",
+      "kind": "STOCHASTIC",
+      "public_declarations": [
+        "CurieWeiss.Stochastic.ActualMFPT.stopped_first_hit_mean",
+        "CurieWeiss.Stochastic.ActualMFPT.unstopped_first_hit_mean",
+        "CurieWeiss.Stochastic.CTMC.hitting_time_finite_and_integrable",
+        "CurieWeiss.Stochastic.CTMC.jump_mean_equals_GJ"
+      ],
+      "coverage_kind": "PUBLIC_INTERFACE_FOR_MODEL_STARTS_WITH_C1_GENERALIZATION_LIMIT",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "exact-Green-representations",
+        "reflected-diffusion-construction"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED",
+      "coverage_caveat": "C1_GENERIC_INITIAL_EXPECTATION"
+    },
+    {
+      "id": "normalization-and-central-Stirling",
+      "source_labels": [],
+      "source_lines": [
+        136,
+        142
+      ],
+      "statement_and_scope": "h=2/N, C_N=2^N sqrt(2/(pi N)); omega=h pi/C_N; rho=C_N r/h. Central |x|<=1/2 state Stirling has relative O(1/N); remote endpoints treated separately.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "model"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "standing-uniformity-and-scales",
+      "source_labels": [
+        "sec:alignment-localization"
+      ],
+      "source_lines": [
+        145,
+        158
+      ],
+      "statement_and_scope": "All constants numerical and independent of delta,N and nearest tie; K>=K0 enlarged finitely. h=2/N, w=1/sqrt(Ndelta), q=tanh(beta/N), H=cosh(beta x), U=V-log(H)/N, t=tanh(beta x), f=artanh(x)-beta x, z=tanh(f).",
+      "kind": "DEFINITION",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "model"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "finiteN-exact-algebra",
+      "source_labels": [
+        "subsec:phase-alignment",
+        "eq:cw-exact"
+      ],
+      "source_lines": [
+        160,
+        173
+      ],
+      "statement_and_scope": "Exact finiteN a_N and V_N derivative rational expressions in t,z,q, including strictly positive denominators; valid physical coordinates, derivative in interior with continuous extensions used at endpoints.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "standing-uniformity-and-scales"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "residual-identities",
+      "source_labels": [
+        "eq:cw-res"
+      ],
+      "source_lines": [
+        175,
+        180
+      ],
+      "statement_and_scope": "E_N=N(V_N-V_infty)-logH and U=V_infty+E_N/N, E_N(0)=0, no finiteN barrier discarded.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.residual_zero",
+        "CurieWeiss.Hybrid.adjusted_eq_limiting_add_residual"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "finiteN-exact-algebra"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "residual-derivative-and-uniform-remainder",
+      "source_labels": [
+        "eq:cw-derivative"
+      ],
+      "source_lines": [
+        182,
+        187
+      ],
+      "statement_and_scope": "E_N prime=-beta*t*z^2+t(1-z^2)[Nq/(1+qtz)-beta]; remainder O(1/N) uniformly on physical interval via continuous extension; |E_N|=O(1). Derivative theorem itself is interior.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.residual_hasDerivAt",
+        "CurieWeiss.Hybrid.residual_uniform_bounds"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "residual-identities"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "center-and-cancellation",
+      "source_labels": [
+        "eq:cw-center"
+      ],
+      "source_lines": [
+        189,
+        192
+      ],
+      "statement_and_scope": "N(U(s)-F(s))=N D_infty+E_N(s)=N D_infty-beta B_delta+O(1/N), uniformly; exact first equality and bounded correction are separate obligations.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.residual_uniform_bounds"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "residual-identities"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "aligned-density-identities",
+      "source_labels": [
+        "eq:cw-densities"
+      ],
+      "source_lines": [
+        194,
+        198
+      ],
+      "statement_and_scope": "omega_D=(aH)^-1 exp(-NU); rho_D=N H exp(NU), exactly; finiteN amplitudes retained.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "residual-identities"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "lem:cw-envelope",
+      "source_labels": [
+        "lem:cw-envelope",
+        "eq:cw-well",
+        "eq:cw-top"
+      ],
+      "source_lines": [
+        205,
+        213
+      ],
+      "statement_and_scope": "For BOTH Phi=F,V_infty, jointly numerical c,C,c_remote,K0>0: Phi(x)-Phi(s)>=c delta(x+s)^2 on[-1,0]; c delta x^2<=-Phi(x)<=C delta x^2 on[x_i,0]; gap>=c_remote on[-1,-1/2]; gap<=C/N when |x+s|<=w in physical domain, uniformly all nearest i and K>=K0.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.Manuscript.manuscript_common_envelopes"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "standing-uniformity-and-scales",
+        "root-rounding-and-initial-domain"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "root-rounding-and-initial-domain",
+      "source_labels": [],
+      "source_lines": [
+        215,
+        225
+      ],
+      "statement_and_scope": "2delta<=3delta/(1+3delta)<=s^2<=3delta, all nearest ties |xi+s|<=1/N, xi in(-1,-s/2), |xi|<=2sqrt(delta) for largeK.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "model"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "central-quartic-phase-proof",
+      "source_labels": [],
+      "source_lines": [
+        226,
+        240
+      ],
+      "statement_and_scope": "Central phase gaps comparable to (x^2-s^2)^2, negative phase comparable to x^2(2s^2-x^2), monotonicity above s and rounded saddle extension; proof-level geometric route, no independent named conclusion assumed.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "root-rounding-and-initial-domain"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "Gaussian-localization-and-shifted-tail",
+      "source_labels": [
+        "subsec:localization",
+        "eq:cw-tail"
+      ],
+      "source_lines": [
+        242,
+        256
+      ],
+      "statement_and_scope": "Gaussian upper envelopes and nonzero lower windows, arbitrary shifted lattice h<=w gives h sum exp(-c dist^2/w^2)<=Cw; restriction dist>=a sqrt(delta) gains exp(-c_a K). States and edge midpoints both controlled.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "lem:cw-envelope"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "marginal-definitions",
+      "source_labels": [
+        "sec:marginals"
+      ],
+      "source_lines": [
+        258,
+        266
+      ],
+      "statement_and_scope": "WJ negative states j<b, RJ edges i<=k<b; WD integral[-1,0], RD integral[xi,0]; center only masses.",
+      "kind": "DEFINITION",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "normalization-and-central-Stirling",
+        "aligned-density-identities"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "prop:cw-marginal",
+      "source_labels": [
+        "prop:cw-marginal",
+        "eq:cw-relative"
+      ],
+      "source_lines": [
+        267,
+        275
+      ],
+      "statement_and_scope": "Joint numerical C,c,a,K0>0; |WJc/WDc-1|<=C(1/N+exp(-cK)), |RJ/RD-1|<=C/N; a*w<=both centered masses<=C*w, a*N*w<=both resistances<=C*N*w. Every original p,i,K>=K0.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.Manuscript.manuscript_marginal_comparison"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "marginal-definitions",
+        "lem:cw-pair",
+        "actual-common-reference-comparison"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "profile-definitions",
+      "source_labels": [
+        "subsec:centered-profiles"
+      ],
+      "source_lines": [
+        277,
+        286
+      ],
+      "statement_and_scope": "A=(1-x^2)^-1/2 central; gW=A exp[-N(F-F(s))], gR=Hexp(NF), dW=exp(NU(s))*omegaD,dR=rhoD/N; physical proof-restricted WellCoordinate realizes exactly |x+s|<=sqrt(delta)/3.",
+      "kind": "DEFINITION",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "aligned-density-identities"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "lem:cw-pair",
+      "source_labels": [
+        "lem:cw-pair",
+        "eq:cw-pair"
+      ],
+      "source_lines": [
+        287,
+        294
+      ],
+      "statement_and_scope": "There exist joint numerical C,c,K0>0 before all p,i and both exact domains: well |x+s|<=sqrt(delta)/3,pcenter=-s and saddle[xi,0],pcenter=0, u=(x-pcenter)/w. |d-g|<=C/N(1+u^4)exp(-cu^2); twice differentiable reference and w^2|g second|<=C(1+u^2)exp(-cu^2).",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.actual_profile_pair"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "profile-definitions",
+        "centered-phase-cubic-error",
+        "residual-local-variation",
+        "amplitude-profile-matching"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "centered-phase-cubic-error",
+      "source_labels": [
+        "eq:cw-cubic"
+      ],
+      "source_lines": [
+        296,
+        303
+      ],
+      "statement_and_scope": "|f prime|<=Cdelta centrally, f(center)=0, |tanh f-f|<=|f|^3/3, hence N|(V_infty-F)(x)-(V_infty-F)(center)|<=C delta/N*u^4.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "profile-definitions"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "residual-local-variation",
+      "source_labels": [
+        "eq:cw-variation"
+      ],
+      "source_lines": [
+        305,
+        309
+      ],
+      "statement_and_scope": "Parity and f(center)=0 yield |EN(x)-EN(center)|<=C/N(u^2+u^4) in actual domains; no uncentered O1/N substitution.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "residual-derivative-and-uniform-remainder"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "amplitude-profile-matching",
+      "source_labels": [],
+      "source_lines": [
+        311,
+        336
+      ],
+      "statement_and_scope": "Exact aH identity and denominator positivity; log amplitude error<=C(q+f^2), combined centered exponential mismatch and global Gaussian domination; derivative rule includes both prefactor derivatives and entropy curvature.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.actual_profile_pair"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "centered-phase-cubic-error",
+        "residual-local-variation"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "remote-endpoint-weights",
+      "source_labels": [
+        "subsec:conductances",
+        "eq:cw-remote"
+      ],
+      "source_lines": [
+        338,
+        348
+      ],
+      "statement_and_scope": "Central Stirling relative O1/N and separately remote |x|>1/2 state weights bounded by C exp(-cN)exp(-NF(s)); polynomial N factors absorbed explicitly.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "normalization-and-central-Stirling"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "symmetric-conductance-and-edge-matching",
+      "source_labels": [
+        "eq:cw-edge"
+      ],
+      "source_lines": [
+        350,
+        367
+      ],
+      "statement_and_scope": "Detailed balance geometric mean conductance; centered edge heatbath amplitude H(midpoint)*(1+O1/N), entropy midpoint error O1/N, yielding rho_k/N=h*gR(midpoint)*(1+O1/N) on all actual resistance edges.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "normalization-and-central-Stirling",
+        "root-rounding-and-initial-domain"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "complete-cell-domain-geometry",
+      "source_labels": [
+        "subsec:quadrature"
+      ],
+      "source_lines": [
+        370,
+        379
+      ],
+      "statement_and_scope": "Cells centered at |xk+s|<=sqrt(delta)/4 form Q; inner sqrt(delta)/8 window subsetQ subset sqrt(delta)/3 window subset(-1,0); complete actual shifted lattice cells including boundaries.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "root-rounding-and-initial-domain"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "actual-midpoint-quadrature",
+      "source_labels": [
+        "eq:cw-quadrature"
+      ],
+      "source_lines": [
+        381,
+        389
+      ],
+      "statement_and_scope": "Actual uncut gW C2/L1: |h sumgW-integralQ gW|<=h^2/8 integralQ|gW second|<=Ch^2/w; integralQ|dW-gW|<=Cw/N; h^2/w^2=4delta/N; saddle cells analogous, no continuum lemma counted as lattice application.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "lem:cw-pair",
+        "complete-cell-domain-geometry"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "actual-common-reference-comparison",
+      "source_labels": [
+        "eq:cw-common"
+      ],
+      "source_lines": [
+        391,
+        405
+      ],
+      "statement_and_scope": "Both centered masses equal common well reference integral plus O(w/N+w exp(-cK)); both normalized resistances RJ/N,RD/N equal same saddle integral plus O(w/N). Common integrals comparable to w.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "actual-midpoint-quadrature",
+        "Gaussian-localization-and-shifted-tail"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "ordered-product-identities",
+      "source_labels": [],
+      "source_lines": [
+        409,
+        416
+      ],
+      "statement_and_scope": "Green/WR equals ordered mass fraction average; exact strict missing-state j>k discrete and inner y continuum conventions retained.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "marginal-definitions",
+        "exact-Green-representations"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "weighted-ordered-deficits",
+      "source_labels": [
+        "eq:cw-order"
+      ],
+      "source_lines": [
+        418,
+        427
+      ],
+      "statement_and_scope": "Both 0<=1-G/(W*R)<=Cexp(-cK), with weighted split at -s/2. No uniform pointwise accumulated-mass replacement on entire interval is assumed; strict separator boundary atom accounted.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [],
+      "coverage_kind": "DEFINITION_OR_INTERNAL_PROOF_INGREDIENT",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "ordered-product-identities",
+        "Gaussian-localization-and-shifted-tail"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "Green-product-and-log-assembly",
+      "source_labels": [
+        "eq:cw-log"
+      ],
+      "source_lines": [
+        429,
+        448
+      ],
+      "statement_and_scope": "Exact Green ratio = exp(N(U(s)-F(s)))*(centered massratio)*(resistanceratio)*(ordered fractionratio); positivity gives |log(GJ/GD)-N(U(s)-F(s))|<=C(1/N+exp(-cK)); then center gives main bound, without a restriction on L.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.hybrid_joint_green_comparison"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": "Supported by the checked mathematical dependency closure, not necessarily an individually exported public theorem.",
+      "mathematical_dependencies": [
+        "weighted-ordered-deficits",
+        "prop:cw-marginal",
+        "center-and-cancellation"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "fixed-coordinate-scalar-expansion",
+      "source_labels": [
+        "subsec:scalar-expansion"
+      ],
+      "source_lines": [
+        451,
+        461
+      ],
+      "statement_and_scope": "Uniform all delta<=.01, entropy root s, u in[0,1]: -f(su)=s^3*u(1-u^2)/3+s^5*u(1-u^4)/5+O(s^7), numerical remainder constant independent of s,delta,u.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.Deterministic.fixed_coordinate_phase_expansion"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "barrier-definitions"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "integrated-scalar-expansions",
+      "source_labels": [],
+      "source_lines": [
+        462,
+        474
+      ],
+      "statement_and_scope": "D_infty=s^10/3240+s^12/1350+O(s^14); B_delta=s^8/216+O(s^10). Integrated f^5 term O(s^16) is a proof estimate, not merely Taylor formalism.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.Deterministic.barrier_in_well_coordinate",
+        "CurieWeiss.Hybrid.Deterministic.residual_in_well_coordinate"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "fixed-coordinate-scalar-expansion"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "root-inversion-and-delta-expansions",
+      "source_labels": [],
+      "source_lines": [
+        474,
+        479
+      ],
+      "statement_and_scope": "s^2=3delta-27delta^2/5+O(delta^3); D_infty=3delta^5/40-27delta^6/200+O(delta^7); B_delta=3delta^4/8+O(delta^5), all numerical uniform constants.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.Deterministic.root_inversion",
+        "CurieWeiss.Hybrid.Deterministic.uniform_scalar_expansions"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "integrated-scalar-expansions"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "refined-log-and-Q24",
+      "source_labels": [
+        "subsec:crossover-regimes"
+      ],
+      "source_lines": [
+        481,
+        490
+      ],
+      "statement_and_scope": "Lambda=3L/40-27Ndelta^6/200-3delta^4/8+O(Ndelta^7+delta^5+1/N+exp(-cK)); |Lambda-3L/40|<=C(delta L+delta^4+1/K).",
+      "kind": "MIXED",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.Deterministic.uniform_green_comparison_and_small_signal",
+        "CurieWeiss.Hybrid.Deterministic.green_q24",
+        "CurieWeiss.Stochastic.ActualMFPT.stopped_q24",
+        "CurieWeiss.Stochastic.ActualMFPT.unstopped_q24"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "Green-product-and-log-assembly",
+        "root-inversion-and-delta-expansions"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "positive-barrier-and-eventual-lower-bound",
+      "source_labels": [],
+      "source_lines": [
+        491,
+        494
+      ],
+      "statement_and_scope": "D_infty>0 throughout original delta range; even if L has no limit, liminf logratio>=0 and liminf ratio>=1, formalized as every-epsilon eventual lower bounds.",
+      "kind": "MIXED",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.Deterministic.limiting_barrier_pos",
+        "CurieWeiss.Hybrid.Deterministic.green_eventual_lower_bounds",
+        "CurieWeiss.Stochastic.ActualMFPT.stopped_eventual_lower_bounds",
+        "CurieWeiss.Stochastic.ActualMFPT.unstopped_eventual_lower_bounds"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "Green-product-and-log-assembly"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "first-small-coefficient-and-sufficient-condition",
+      "source_labels": [],
+      "source_lines": [
+        496,
+        511
+      ],
+      "statement_and_scope": "error/L->0 gives logratio/L->3/40 without L->0. Additional L->0 gives (ratio-1)/L->3/40. KL->infty is sufficient for error/L->0 with same c; extra condition is NOT assumed for ordinary crossover.",
+      "kind": "MIXED",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.Deterministic.uniform_green_comparison_and_small_signal",
+        "CurieWeiss.Stochastic.ActualMFPT.stopped_uniform_comparison_and_small_signal",
+        "CurieWeiss.Stochastic.ActualMFPT.unstopped_uniform_comparison_and_small_signal"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "cor:small-signal"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "physical-well-geometry",
+      "source_labels": [
+        "app:physical-barrier"
+      ],
+      "source_lines": [
+        513,
+        536
+      ],
+      "statement_and_scope": "Unique positive finiteN minimizer sN in(sqrt(2delta),s), positive curvature, symmetric negative global minimizer. 0<=s^2-sN^2<=6q, 0<=s-sN<=Cq/sqrt(delta), 0<=VN(s)-VN(sN)<=Cq^2 uniformly Klarge.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.Deterministic.physical_well_geometry"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "finiteN-exact-algebra"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "physical-A-and-logH",
+      "source_labels": [],
+      "source_lines": [
+        538,
+        542
+      ],
+      "statement_and_scope": "A_delta=integral t(1-z^2)=logcosh(beta s)/beta-B_delta. logcosh(beta s)=-1/2log(1-s^2)=3delta/2+O(delta^2) uniformly.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.Deterministic.physical_A_representation",
+        "CurieWeiss.Hybrid.Deterministic.physical_log_cosh_normalization"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "barrier-definitions"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "physical-barrier-expansion-and-relative-error",
+      "source_labels": [],
+      "source_lines": [
+        538,
+        550
+      ],
+      "statement_and_scope": "DN=VN(sN)-F(s)=D_infty+[logH(s)-betaB]/N+O(N^-2)=D_infty+q A_delta+O(q^2)=3delta^5/40+3delta/(2N)+O(delta^6+delta^2/N+N^-2); relative error to positive leading sum <=C(delta+1/(Ndelta)).",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.Deterministic.physical_barrier_comparison"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "physical-well-geometry",
+        "physical-A-and-logH"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "physical-barrier-three-regimes",
+      "source_labels": [],
+      "source_lines": [
+        550,
+        557
+      ],
+      "statement_and_scope": "For M=Ndelta^4: M->infty gives DN/delta^5->3/40; M->m0>0 gives limit3/40+3/(2m0); M->0 gives DN/(3delta/(2N))->1, in original joint regime and every eventual finiteN root.",
+      "kind": "DETERMINISTIC",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.Deterministic.physical_barrier_crossover"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "physical-barrier-expansion-and-relative-error"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "physical-barrier-prefactor-cancellation",
+      "source_labels": [],
+      "source_lines": [
+        558,
+        560
+      ],
+      "statement_and_scope": "log(TJ/TD)=N DN-logcosh(beta s)+O(1/N+exp(-cK)); finiteN orderdelta term in N DN cancels logH. Controlled moving-minimum error, not infiniteN identification of physical barrier.",
+      "kind": "MIXED",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.Deterministic.physical_green_barrier_comparison",
+        "CurieWeiss.Stochastic.ActualMFPT.stopped_physical_barrier_log_comparison",
+        "CurieWeiss.Stochastic.ActualMFPT.unstopped_physical_barrier_log_comparison"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "physical-barrier-expansion-and-relative-error",
+        "Green-product-and-log-assembly"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "quartic-path-example",
+      "source_labels": [],
+      "source_lines": [
+        561,
+        562
+      ],
+      "statement_and_scope": "Along delta=N^-1/4 for positive even N->infty and any nearest ties, DN/delta^5->63/40 whereas actual mean ratio->1. Delta<=.01 eventually; no false all-N domain hypothesis.",
+      "kind": "MIXED",
+      "public_declarations": [
+        "CurieWeiss.Hybrid.Deterministic.quartic_path_example",
+        "CurieWeiss.Stochastic.ActualMFPT.stopped_quartic_path_example",
+        "CurieWeiss.Stochastic.ActualMFPT.unstopped_quartic_path_example"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "physical-barrier-three-regimes",
+        "cor:crossover"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "id": "reflected-diffusion-construction",
+      "source_labels": [
+        "app:reflected-diffusion"
+      ],
+      "source_lines": [
+        564,
+        602
+      ],
+      "statement_and_scope": "For each fixed p, projected finiteN coefficients bounded/Lipschitz and uniformly elliptic on[-1,0]; genuine adapted reflected diffusion on arbitrary Brownian source, contact, stopped at zero; pathwise uniqueness and law. Source proof uses Skorokhod/Picard plus joint-with-W law argument; actual alternative Lamperti/energy formalization requires source-correspondence audit, not title matching.",
+      "kind": "STOCHASTIC",
+      "public_declarations": [
+        "CurieWeiss.Stochastic.SourceDiffusion.stopped_source_solution_exists",
+        "CurieWeiss.Stochastic.SourceDiffusion.stopped_source_solution_pathwise_unique",
+        "CurieWeiss.Stochastic.SourceDiffusion.stopped_source_solution_cross_space_law_unique",
+        "CurieWeiss.Stochastic.SourceDiffusion.unstopped_source_solution_exists",
+        "CurieWeiss.Stochastic.SourceDiffusion.unstopped_source_solution_pathwise_unique",
+        "CurieWeiss.Stochastic.SourceDiffusion.unstopped_source_solution_cross_space_law_unique"
+      ],
+      "coverage_kind": "EXPLICIT_PUBLIC_INTERFACE",
+      "internal_proof_role": null,
+      "mathematical_dependencies": [
+        "model"
+      ],
+      "final_public_runtime_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    }
+  ],
+  "interpretation_limits": [
+    "Public result counts are coverage categories, not a count of all private or infrastructure theorems.",
+    "A source proof estimate supported by an admitted dependency closure need not have its own public export.",
+    "Cross-space law exports concern X-path marginals; no separate full joint law statement is claimed.",
+    "This publication-facing table is not itself a proof receipt or an independent review of every proof.",
+    "The publication documentation preparer authored some transfer stages and does not self-certify them; independent statement/proof evidence must accompany the release.",
+    "The four retained CTMC public results do not certify a general physical-time Markov/restart or strong Markov API.",
+    "Normal Lake/network bootstrap and independent cache-source origin have not been independently tested.",
+    "The English/LaTeX correspondence is reviewed mathematically and is not itself a kernel-verified translation."
+  ],
+  "current_release_verification_status": "PUBLIC_ADMISSION_AND_FRESH_PROJECT_SOURCE_VERIFICATION_COMPLETE",
+  "CTMC_public_theorems": [
+    {
+      "name": "CurieWeiss.Stochastic.CTMC.paths_cadlag",
+      "module": "CurieWeiss.Stochastic.CTMC.Certified.PathsCadlag",
+      "exact_command_and_body": "theorem paths_cadlag (p : Parameters) (ω : Sample p) : IsCadlag (stateAt p ω) := by\n  exact stateAt_cadlag p ω",
+      "source_sha256": "9459b47ede31ea17333c03eedb041303fce2284802e45b9808c76f228b704f8c",
+      "public_proof_status": "ADMITTED_SEALED",
+      "fresh_release_verification_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.CTMC.hitting_time_finite_and_integrable",
+      "module": "CurieWeiss.Stochastic.CTMC.Certified.HittingTimeIntegrable",
+      "exact_command_and_body": "theorem hitting_time_finite_and_integrable (p : Parameters) (start : State p) :\n    (∀ᵐ ω ∂sampleLaw p start, firstHittingTime p ω < ∞) ∧\n      (∫⁻ ω : Sample p, firstHittingTime p ω ∂sampleLaw p start) < ∞ ∧\n      Integrable (fun ω : Sample p => (firstHittingTime p ω).toReal) (sampleLaw p start) := by\n  exact ⟨firstHittingTime_finite_ae p start,\n    firstHittingTime_has_finite_mean p start,\n    firstHittingTime_toReal_integrable p start⟩",
+      "source_sha256": "453a1bb458de68cb2fc7201974069f22b38fd8550968a3cffc66a7c6c8311a0d",
+      "public_proof_status": "ADMITTED_SEALED",
+      "fresh_release_verification_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.CTMC.initial_generator",
+      "module": "CurieWeiss.Stochastic.CTMC.Certified.InitialGenerator",
+      "exact_command_and_body": "theorem initial_generator (p : Parameters) (i : State p) (f : State p → ℝ) :\n    Tendsto (fun t : ℝ =>\n      ((∫ ω : Sample p, f (stateAt p ω (Real.toNNReal t)) ∂sampleLaw p i)-f i)/t)\n      (𝓝[>] (0:ℝ))\n      (𝓝 ((if h : i.val < p.N then upwardRate p.N i.val (beta p) *\n          (f ⟨i.val+1, by omega⟩-f i) else 0) +\n        (if h : 0 < i.val then downwardRate p.N i.val (beta p) *\n          (f ⟨i.val-1, by have := i.isLt; omega⟩-f i) else 0))) := by\n  exact actual_initial_generator p i f",
+      "source_sha256": "1f9366b286aa7cf3088353eaac512199e6cc584b91a1b0fd0dc1ee831818f5ee",
+      "public_proof_status": "ADMITTED_SEALED",
+      "fresh_release_verification_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.CTMC.jump_mean_equals_GJ",
+      "module": "CurieWeiss.Stochastic.CTMC.Certified.JumpMeanEqualsGreen",
+      "exact_command_and_body": "theorem jump_mean_equals_GJ (p : Parameters) (i : Initial p) :\n    (∫ ω : Sample p, (firstHittingTime p ω).toReal ∂sampleLaw p i.val) = GJ p i := by\n  exact actual_jump_mean_eq_GJ p i",
+      "source_sha256": "5423f8dba9c3cd6ced1aebfbae32836dd9893c3a1c274cee5a7301234e924774",
+      "public_proof_status": "ADMITTED_SEALED",
+      "fresh_release_verification_status": "FRESH_PROJECT_SOURCE_EXACT_TYPE_AXIOM_DEPENDENCY_AND_KERNEL_VERIFIED"
+    }
+  ],
+  "public_model_status": {
+    "all_six_generic_interfaces": "ADMITTED_SEALED",
+    "model_predicates": "Original imported explicit source definitions; no Green/MFPT/asymptotic assumption.",
+    "source_stochastic_integral_convention": "Norm convergence of the prescribed dyadic stochastic sums in L2 under the original approved source interface.",
+    "general_physical_time_CTMC_Markov_restart_API": false,
+    "general_strong_Markov_API_claimed": false,
+    "cross_space_law_scope": "Physical X-path marginal; not an independently exported full joint(W,X,R,I) law.",
+    "all_Ito_conventions_equivalence_claimed": false
+  },
+  "verification_status": {
+    "public_closeout_proof_admission": "COMPLETE_NATIVE_EXACT_TYPE_STANDARD_AXIOMS_DEPENDENCIES_KERNEL_AND_INDEPENDENT_REVIEW",
+    "fresh_540_file_direct_source_build": "COMPLETE_ALL_540_EXIT_ZERO",
+    "fresh_release_wide_verification": "COMPLETE_TYPES_AXIOMS_DEPENDENCIES_KERNEL_AND_INDEPENDENT_EVIDENCE_REVIEW",
+    "normal_Lake_network_bootstrap_independently_tested": false,
+    "external_dependency_cache_source_origin_independently_verified": false,
+    "English_LaTeX_source_correspondence": "Independent mathematical review, not a kernel formalization of the natural-language manuscript.",
+    "public_proof_admission_receipt_binding": {
+      "approved_public_payload_sha256": "b91f2353a5d47b0a637b0885eeb086dd1208828f7888a81ee10a2bc3d8b9347a",
+      "ledger_sha256": "c339206ad5b45220d5ef7956aeafd683f3632fb2ee4905fb7b00916dff9bf372",
+      "independent_proof_review_sha256": "8ba5159899c5f453fdae8782eca1c66cf10216c5ecc4c8118840bb929c43ba7a"
+    },
+    "retained_CTMC_admission_binding": {
+      "ledger_sha256": "d7d4e6ba752526462d5d1f24ed2d6318caa8d97c4f9f872daedb54bd46029c25",
+      "full_physical_time_Markov": false
+    },
+    "fresh_raw_result_sha256": "1344cbed7284e8cf9ac31d173a225886110887c17a792dcfe7d99b5d69176174",
+    "fresh_unique_project_constants": 3514
+  },
+  "source_coverage_caveats": [
+    {
+      "id": "C1_GENERIC_INITIAL_EXPECTATION",
+      "source_lines": [
+        119,
+        134
+      ],
+      "source_label": "sec:green",
+      "status": "NOT_SEPARATELY_FORMALIZED_FOR_ARBITRARY_SOURCEINITIAL",
+      "covered": "Exact mean=Green identity, almost-sure finite hitting and integrability for every prescribed nearest-grid initial state; generic-v deterministic backward calculus and generic source existence/uniqueness.",
+      "uncovered": "The probabilistic expectation formula E_v tau=u(v) for every arbitrary real initial v in [-1,0], as used in the explanatory source paragraph.",
+      "classification": "Formalization coverage boundary, not an identified mathematical error or failure of the approved nearest-start main theorem.",
+      "no_frozen_statement_changed": true
+    }
+  ],
+  "all_manuscript_assertions_formally_covered": false,
+  "all_six_named_main_results_correspondence_reviewed": true,
+  "joint_uniform_witness_scope": {
+    "status": "JOINT_SOURCE_WITNESS_RECOVERED_FROM_PUBLIC_RESULT_FAMILY",
+    "producer": "CurieWeiss.Hybrid.Deterministic.uniform_green_comparison_and_small_signal",
+    "mechanism": "Use the producer's same C,c,K0 witnesses, retain its scalar conjunct, and rewrite the Green comparison using exact actual MFPT identities. Actual transfer proof bodies select these witnesses. Do not equate independently chosen existential constants.",
+    "individual_stochastic_export_contains_scalar_conjunct": false,
+    "new_standalone_combined_public_type_claimed": false
+  }
+}
