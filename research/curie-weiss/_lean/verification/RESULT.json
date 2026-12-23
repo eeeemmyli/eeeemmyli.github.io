@@ -1,0 +1,38 @@
+{
+  "schema": "cw-portable-verification-receipt-v1",
+  "state": "BUILD_AUDIT_KERNEL_COMPLETE",
+  "source_module_count": 540,
+  "mathematical_module_count": 537,
+  "example_module_count": 3,
+  "kernel_module_count": 540,
+  "public_declaration_count": 51,
+  "public_theorem_count": 50,
+  "public_definition_count": 1,
+  "all_owned_constants_inventoried": 3514,
+  "native_process_count": 540,
+  "kernel_process_count": 17,
+  "all_recorded_exit_codes_zero": true,
+  "source_config_tools_unchanged": true,
+  "dependency_caches_unchanged": true,
+  "old_project_objects_excluded": true,
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_binary_sha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "seconds": 29228.895922899246,
+  "raw_result_sha256": "1344cbed7284e8cf9ac31d173a225886110887c17a792dcfe7d99b5d69176174",
+  "raw_evidence_immutable": true,
+  "evidence_projection": "Same data and complete logs; absolute execution paths replaced by declared role tokens. No theorem, axiom, dependency, exit-code or kernel-receipt content removed.",
+  "permitted_standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "normal_lake_source_bootstrap_tested": false,
+  "external_cache_revision_origin_independently_verified": false,
+  "all_manuscript_assertions_formally_covered": false,
+  "source_coverage_caveats": [
+    "C1_GENERIC_INITIAL_EXPECTATION"
+  ],
+  "independent_kernel_implementation_claimed": false,
+  "kernel_method": "Stock Lean Kernel.Environment.replay; explicit project-owned constants rechecked with target constants absent from each trusted import base"
+}

@@ -1,0 +1,561 @@
+{
+  "scope": "51 selected public certification targets: 23 Hybrid theorems, 23 closeout theorems, one literal embedding, four CTMC theorems",
+  "declarations": [
+    {
+      "name": "CurieWeiss.Stochastic.SourceDiffusion.stopped_source_solution_exists",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/SourceModel/StoppedSourceSolutionExists.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1"
+      ],
+      "type_sha256": "a7eefcdd9a45915cf7d0601601d6dc97fbd3bfe0a7f5fe1977687e5bb3fddff5",
+      "value_sha256": null,
+      "source_sha256": "dd6f425c0db649a7d0c3a6cebfcf99ec3e88750b5d5673996f63e4cc405a2a10",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.SourceDiffusion.stopped_source_solution_pathwise_unique",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/SourceModel/StoppedSourceSolutionPathwiseUnique.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1"
+      ],
+      "type_sha256": "787bbb0be5e9e348ee19d22b49e32ba11d1ba4bcd77991f7b56756d02b495f7f",
+      "value_sha256": null,
+      "source_sha256": "188a691638be9b95286bbffbcde678f60693776138ad3aae8c6f7caa2ce780b6",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.SourceDiffusion.stopped_source_solution_cross_space_law_unique",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/SourceModel/StoppedSourceSolutionCrossSpaceLawUnique.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "type_sha256": "7e491b514368b90bdab18b7b068aaa3369ae49d2a302c77fc1ff21c3bbef6733",
+      "value_sha256": null,
+      "source_sha256": "6c8ba742f8b12dcd82f4682fc5270d66142f6c0ddc3e329879b23414099a49cd",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.SourceDiffusion.unstopped_source_solution_exists",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/SourceModel/UnstoppedSourceSolutionExists.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1"
+      ],
+      "type_sha256": "976c6e7dbbf03327bacba72e451b854d7aed81eabb0d76655acc3fc4b803dcdc",
+      "value_sha256": null,
+      "source_sha256": "a7233ab0fa35ed69e8fe161e81c9210a01c71217d8184e8cf58c418e327a5dd4",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.SourceDiffusion.unstopped_source_solution_pathwise_unique",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/SourceModel/UnstoppedSourceSolutionPathwiseUnique.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1"
+      ],
+      "type_sha256": "0fda0b87385eede2e9ea4be93466e2c497e80c5ecb8beb5c60cade34bd3a9273",
+      "value_sha256": null,
+      "source_sha256": "827b17ef244bdfc4ca400cf8bd12ae56fdb7826bbb34982705d3dbb55bffa220",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.SourceDiffusion.unstopped_source_solution_cross_space_law_unique",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/SourceModel/UnstoppedSourceSolutionCrossSpaceLawUnique.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "type_sha256": "b844185c594c5df0509e6a3abb8b8139bac844ce96241988387d40775a60a786",
+      "value_sha256": null,
+      "source_sha256": "cd5103bfad5d6a7c9019e1ea3e944c9b750bfc90e5d5e6a4e7a0bf89cc41871a",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.nearest_source_initial_mem",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/Main/NearestSourceInitialMem.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "5e5a1c63e7bd0c7db024e2c7c1832d872ed5edd0f823a6aa3eb95531050479d9",
+      "value_sha256": null,
+      "source_sha256": "cc84a2ab9edcd989e49ce6d300f45d87b4fab29e618fc8e30c2c530bd5d25002",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.nearestSourceInitial",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/Main/NearestSourceInitial.lean",
+      "kind": "definition",
+      "level_params": [],
+      "type_sha256": "e56ac735c0af20af891d3bbb9df6db8c3b2ba14139839382e65278ce4a28212b",
+      "value_sha256": "ea45d80e7415648122873f21df764fde2d2465c3c492236ec2315499abb6bc97",
+      "source_sha256": "7d3864b99634544cc3a57146d893bd6f490f30fb637054c1e259aeeb82f8a3f8",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.stopped_first_hit_mean",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/Main/StoppedFirstHitMean.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1"
+      ],
+      "type_sha256": "61f79284ab5c4c1a29ed62cbbdd95c2b23ee357ec02f95607f973ae8c1a06039",
+      "value_sha256": null,
+      "source_sha256": "0d43cd7fd44732566e0d7515059edbf7468c3cb5bf58682ebb61e86649c63696",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.stopped_uniform_comparison_and_small_signal",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/Main/StoppedUniformComparisonAndSmallSignal.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "type_sha256": "135bcb6622afb620222a009cdf80fe631d176412f2f9400eb5b382eefa40001a",
+      "value_sha256": null,
+      "source_sha256": "f46286d03110eae26eb9ce5c65d379a683ce20299e91005481a3acdc98fd3b1b",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.stopped_q24",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/Main/StoppedQ24.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1"
+      ],
+      "type_sha256": "15aff2d0a82db6da77923d9ef342b23374444f5bcc9c4e3af6e5e40da43468e1",
+      "value_sha256": null,
+      "source_sha256": "26c37aff1cf9eeaff55f9e54041d977f21a0f0cce7f340b69e44eaf139d92a47",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.stopped_q25",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/Main/StoppedQ25.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "type_sha256": "2d22e3218de52728ab230b2d69f1d135bd2778ef7dcc85d82e155f1eeeccebc6",
+      "value_sha256": null,
+      "source_sha256": "833fc63ddf5a370827c3e97b96d8955df9945900a9976281e85fd5725561281c",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.stopped_eventual_lower_bounds",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/Main/StoppedEventualLowerBounds.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1"
+      ],
+      "type_sha256": "9c0f220cfc90d0ba9c7ce443924087ad2af2add938b0bf6c80b5cae2daf4a36a",
+      "value_sha256": null,
+      "source_sha256": "75805e18dd3467818eae5322d7eda52f4b4c022cddbf98c078b25c36f7123d55",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.stopped_physical_barrier_log_comparison",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/Main/StoppedPhysicalBarrierLogComparison.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1"
+      ],
+      "type_sha256": "a928ec6987e2ac79e6901fb5ccafc7661b5bd9a4547fc07759f80ba816d8116a",
+      "value_sha256": null,
+      "source_sha256": "e755eed3475a9659c6101189f09aba048400648fb1848db37c822bf83b14f8e8",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.stopped_quartic_path_example",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/Main/StoppedQuarticPathExample.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1"
+      ],
+      "type_sha256": "0486128ae8fbb866f781c92f36f78fef9591c41483a4b2021645ccd309886544",
+      "value_sha256": null,
+      "source_sha256": "9844d2c7951a0a02f69852422a1fee67ed024f64be6eb248aa1337a3be5f4f38",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.unstopped_first_hit_mean",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/Main/UnstoppedFirstHitMean.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1"
+      ],
+      "type_sha256": "0e4f70c51a14fce4c248133853d0fe75befc0f1eb18bf09efd55ab04a9676970",
+      "value_sha256": null,
+      "source_sha256": "cbc2a70d76c6feb09317c3b6cb8066fff88c142854a36cfb0b0ff3f2cbb331d3",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.unstopped_uniform_comparison_and_small_signal",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/Main/UnstoppedUniformComparisonAndSmallSignal.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "type_sha256": "504a793cb2b6adb90da6b9a632b615c10d41b00c08cf308af310bf38c346df0b",
+      "value_sha256": null,
+      "source_sha256": "910d56164a0fee178d7fb2d473ced093f986e56cb4a65698fee75b9e27964fc0",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.unstopped_q24",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/Main/UnstoppedQ24.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1"
+      ],
+      "type_sha256": "a28b8d58483171a82bea1a917bedf9a22372218a8a32ab8ff5d5ab40a419b91d",
+      "value_sha256": null,
+      "source_sha256": "967f7e6180e4af2b9f788584b203e260f2316da772e3ef7e3cf0457cae96ec95",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.unstopped_q25",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/Main/UnstoppedQ25.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "type_sha256": "aa8a71f511a2c406314473c216074f6a32de0b1d76bf7553375aab9c0dfd469b",
+      "value_sha256": null,
+      "source_sha256": "a50d9a52711f4d33a5ecaf905b9b7d3fc0fd92eb35aacba9543f7bb48836ac5c",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.unstopped_eventual_lower_bounds",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/Main/UnstoppedEventualLowerBounds.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1"
+      ],
+      "type_sha256": "bcf37d6d67348a8d1dd8de0e333d92290cb43ae8acf76e906d1d8e1807e6cb03",
+      "value_sha256": null,
+      "source_sha256": "2f128aa20c0f3cb9cd128a05b66c3b55db87e71b8b707b341f2f9f3388554923",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.unstopped_physical_barrier_log_comparison",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/Main/UnstoppedPhysicalBarrierLogComparison.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1"
+      ],
+      "type_sha256": "886c2c008757c7f5f04140203529180151f4bd0d0f058e125445b67c772804ef",
+      "value_sha256": null,
+      "source_sha256": "6aee170e296dc410a76a4243cf33aa77d865da8b1318682ac80227f4d77e643c",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.ActualMFPT.unstopped_quartic_path_example",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/Main/UnstoppedQuarticPathExample.lean",
+      "kind": "theorem",
+      "level_params": [
+        "u_1"
+      ],
+      "type_sha256": "8dd6f74c208d06b9ec855af09bea84e576bf5d5b9cbdd707a4fefe6f2ede793e",
+      "value_sha256": null,
+      "source_sha256": "e7fae81d1e343693b86b9119a3c649195e19e800aa2d82cae16390fd969ac4d8",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Manuscript.manuscript_marginal_comparison",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/Manuscript/ManuscriptMarginalComparison.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "7ca4aba3bcf75a24ee1e939791ccf18e74c041145610ef85a8efaa1723b0901c",
+      "value_sha256": null,
+      "source_sha256": "d1b3837fa7cdc98843c1ecdd446a29ff7eb5d58c1cb45ee69cb4fcde82254684",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Manuscript.manuscript_common_envelopes",
+      "path": "CurieWeiss/Stochastic/CertifiedCloseout/Manuscript/ManuscriptCommonEnvelopes.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "f9fe6a18a1a62dc3725203d0f3e180a8418a01545f4017157d12dc8126429548",
+      "value_sha256": null,
+      "source_sha256": "9ce95078d82577ef8bf49449ce5f2cc9e634a4186171f701eb5694bf8ddb980b",
+      "source_group": "stochastic_and_source_exact_closeout"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.residual_zero",
+      "path": "CurieWeiss/Hybrid/Frozen/ResidualZero.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "6c6c4b22ebbdc5d38ca6072d921e49dacd727f4573131a8c8651cfcc8ada5997",
+      "value_sha256": null,
+      "source_sha256": "09dca91bec78d57f899fb4db4c78e05e3b4e679f3dab0d7219f54da844969b61",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.adjusted_eq_limiting_add_residual",
+      "path": "CurieWeiss/Hybrid/Frozen/AdjustedResidualIdentity.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "89225f8688a298645bd5e87d897d48f864ad3e8ad9646e3ff6120d0f00a9f07b",
+      "value_sha256": null,
+      "source_sha256": "364c87b4eb6ffc104b5ee16efa09cad9b0813d36f185ea1d3371ec5bccee6caa",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.residual_hasDerivAt",
+      "path": "CurieWeiss/Hybrid/Frozen/ResidualHasDerivAt.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "56cae9c2f72f6e4bc7d489c6e8d78a4ed6667766c931fc4159905594d5036a54",
+      "value_sha256": null,
+      "source_sha256": "2ba2dee49deaca3d68e30c66b2d8f591a76ffa12fae81827a3d2355cb807da06",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.residual_uniform_bounds",
+      "path": "CurieWeiss/Hybrid/Frozen/ResidualUniformBounds.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "7d65cf194f141415605096731f0cd86223f20ea8e4543f443ab5683c29529ae7",
+      "value_sha256": null,
+      "source_sha256": "b3f46d10d2b21eee181ad1d247a5f2422bc308b2d642ee4c7d260e600cc392a5",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.hybrid_joint_green_comparison",
+      "path": "CurieWeiss/Hybrid/Frozen/JointGreenComparison.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "13cc5ba0065b3811f5feebd76e5802c79a1cf92b1f893847ba5652295605dd1d",
+      "value_sha256": null,
+      "source_sha256": "98d282c4b5ac7b946ebf01782d878153e4a92c80a10ff4ab7c9662d838f84bb7",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.actual_profile_pair",
+      "path": "CurieWeiss/Hybrid/Frozen/ActualProfilePair.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "e7a29e8d701cb3752eff07cec9312a12f13060b3fdda4f5808f4aa5cddd28e3c",
+      "value_sha256": null,
+      "source_sha256": "aa2d21755855b1142ddd5b9f245de8e2510233e791e2c7a11f4de9ea86ec3c4d",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.root_inversion",
+      "path": "CurieWeiss/Hybrid/Frozen/DeterministicCloseout/RootInversion.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "e688e8970df7ccc2f1c7e5ddfd481eb58853703f8b7bbdf30780e8bd5d5eb20a",
+      "value_sha256": null,
+      "source_sha256": "3107454cedf8bca64a9d4ae299b6d5113dec30d8062954927364432328a4cda9",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.fixed_coordinate_phase_expansion",
+      "path": "CurieWeiss/Hybrid/Frozen/DeterministicCloseout/FixedCoordinatePhaseExpansion.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "b662cd400c28248d8b5d631172291f6fe87fa2b2d2dcb3581423d2f0932ed796",
+      "value_sha256": null,
+      "source_sha256": "784a57201ae73485f34acc239d98214731ec620e6eefbd1dbb8999aa1f646144",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.barrier_in_well_coordinate",
+      "path": "CurieWeiss/Hybrid/Frozen/DeterministicCloseout/BarrierInWellCoordinate.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "090bbccda98c3a92b5836dd7612ae8c9d6863e389cc5a73cb515fa7b64606082",
+      "value_sha256": null,
+      "source_sha256": "0cbca7d8698f162057b71b2f34cf1c9e33a78c330d4a06a29a94e558b7ac2ab3",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.residual_in_well_coordinate",
+      "path": "CurieWeiss/Hybrid/Frozen/DeterministicCloseout/ResidualInWellCoordinate.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "f22a7b9209e07b708f3d38f409c8e83087654996377945375db3c9cbe58461b8",
+      "value_sha256": null,
+      "source_sha256": "5ac9fd543d1ea593e691abe394a4c455f0d9462179e667c8818c4b479735c964",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.uniform_scalar_expansions",
+      "path": "CurieWeiss/Hybrid/Frozen/DeterministicCloseout/UniformScalarExpansions.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "a529c97677fa05f03e44eeab3c54fb5da8e60d73feead8c62611125c88d9f29c",
+      "value_sha256": null,
+      "source_sha256": "0ba815312cd0eed82c9fd3d93a37d51884e44e217372dfb969bbbffcf056f1f6",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.limiting_barrier_pos",
+      "path": "CurieWeiss/Hybrid/Frozen/DeterministicCloseout/LimitingBarrierPos.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "fff5a7bca6f7710caea1c8bbfab65cc372cf538fecfb8ae47350dca38277b9a0",
+      "value_sha256": null,
+      "source_sha256": "a71f7710c5e53ac58056061fe62af46757630a75f8764e279ea0d58047cd201e",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.green_q24",
+      "path": "CurieWeiss/Hybrid/Frozen/DeterministicCloseout/GreenQ24.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "4fa5278eef5ce27f5288f194066d5a05393bb6d20c3674447336d4da132b1f59",
+      "value_sha256": null,
+      "source_sha256": "3e4c402c12ce0b010f4feb88957de1ed502f9e9481b8c5d5f952ebc01048e9a6",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.green_q25",
+      "path": "CurieWeiss/Hybrid/Frozen/DeterministicCloseout/GreenQ25.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "ee64815c6ee9ec85e24f6130c625ff9bdb0c919b677da4986adcd15b74a8d7e2",
+      "value_sha256": null,
+      "source_sha256": "97a2bd4bb07b2b2ad614e54228f94ca972b53b05f0c9bfce174c9c90f42ef87b",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.uniform_green_comparison_and_small_signal",
+      "path": "CurieWeiss/Hybrid/Frozen/DeterministicCloseout/UniformGreenComparisonAndSmallSignal.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "9b2bd5efe9141500064984a22c2b37b5fe7fa0fdb2446f0c99795b0430f8a84f",
+      "value_sha256": null,
+      "source_sha256": "b9edbe8c3c18aa1ff7531f3f86fa85bc7533812ec69707bcd94986e69c055c1f",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.green_eventual_lower_bounds",
+      "path": "CurieWeiss/Hybrid/Frozen/DeterministicCloseout/GreenEventualLowerBounds.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "79af6b9c2f29c2c2476dd58d829d64953db26f3eac0734d51a5fa0b6211c4c0e",
+      "value_sha256": null,
+      "source_sha256": "e01c7932de519fe83164f226eac6b0fcccff961da99080ba2feb134d0c597145",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.physical_log_cosh_normalization",
+      "path": "CurieWeiss/Hybrid/Frozen/DeterministicCloseout/PhysicalLogCoshNormalization.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "3c58fd7a5fc8311956653b4791bd0f8fd00f21a9e23c7bfea280ba38adae54ce",
+      "value_sha256": null,
+      "source_sha256": "23680190945ce63470ecbca4b03d098383f55204ad8b72297e2fce7ed7dfc232",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.physical_A_representation",
+      "path": "CurieWeiss/Hybrid/Frozen/DeterministicCloseout/PhysicalARepresentation.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "ec9d43f39636764c9a9520a6882d04ebeca1a151f3ff9a154ba7b89ef18319ba",
+      "value_sha256": null,
+      "source_sha256": "384b2077f72e639dfc78df376b9e88ad4e79637e724a51ad86471778b3ecedcc",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.physical_well_geometry",
+      "path": "CurieWeiss/Hybrid/Frozen/DeterministicCloseout/PhysicalWellGeometry.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "b51e957de6d1c24003cb36e52e96b3d81bef721c90df8181097ddb5c43d2bc91",
+      "value_sha256": null,
+      "source_sha256": "0a6fe330525109a2b0dea263343352d56bfe29691e601983053c29a6717dd06a",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.physical_barrier_comparison",
+      "path": "CurieWeiss/Hybrid/Frozen/DeterministicCloseout/PhysicalBarrierComparison.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "ad2ca7576828db4a8f99daac517be97b64c6f8b92a6009c3e180264a6f0b947c",
+      "value_sha256": null,
+      "source_sha256": "77b1a0be249be70be7ae96b4ea5d58983324b7dd43c19b72bf4f440a30f77712",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.physical_barrier_crossover",
+      "path": "CurieWeiss/Hybrid/Frozen/DeterministicCloseout/PhysicalBarrierCrossover.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "dcad2702f5f5e414ac2ecef11504727e16a5f3021c4389b9ef225e0e3697f4c2",
+      "value_sha256": null,
+      "source_sha256": "5a884d15b1986927547ddafab89bc1487a340e0071f3946293f20e5007f3ade8",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.physical_green_barrier_comparison",
+      "path": "CurieWeiss/Hybrid/Frozen/DeterministicCloseout/PhysicalGreenBarrierComparison.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "a3816a8cb3afb48720873f70d030191628d4323a3fecaf3dbf59db93d9cd5a74",
+      "value_sha256": null,
+      "source_sha256": "f74307e2f2bb8df392577debe650b02bde035f81b54325aaab55f401abcc7d30",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Hybrid.Deterministic.quartic_path_example",
+      "path": "CurieWeiss/Hybrid/Frozen/DeterministicCloseout/QuarticPathExample.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "5e49ebd2c14c1a07a3fb63f832dd74354f7e82dbb3c6266633e7657168294729",
+      "value_sha256": null,
+      "source_sha256": "8efeb264f48fe876f7878a5b4cb0a1260f6b895441860ba6de3a0fba01d4abd2",
+      "source_group": "deterministic_Hybrid"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.CTMC.hitting_time_finite_and_integrable",
+      "path": "CurieWeiss/Stochastic/CTMC/Certified/HittingTimeIntegrable.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "2672432dd42a973c28c2834876049293ae383d820b0fe8e2e2c88ee882957daa",
+      "value_sha256": null,
+      "source_sha256": "453a1bb458de68cb2fc7201974069f22b38fd8550968a3cffc66a7c6c8311a0d",
+      "source_group": "CTMC_identification"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.CTMC.initial_generator",
+      "path": "CurieWeiss/Stochastic/CTMC/Certified/InitialGenerator.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "08ac3533ee6c61a0ac17d40f24c365f398560a065ea24f57f35007890d69fe20",
+      "value_sha256": null,
+      "source_sha256": "1f9366b286aa7cf3088353eaac512199e6cc584b91a1b0fd0dc1ee831818f5ee",
+      "source_group": "CTMC_identification"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.CTMC.jump_mean_equals_GJ",
+      "path": "CurieWeiss/Stochastic/CTMC/Certified/JumpMeanEqualsGreen.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "2b297d2a3c9adef681aad9f99d72883827a85ef893854d1bc29c23d3470e0a5e",
+      "value_sha256": null,
+      "source_sha256": "5423f8dba9c3cd6ced1aebfbae32836dd9893c3a1c274cee5a7301234e924774",
+      "source_group": "CTMC_identification"
+    },
+    {
+      "name": "CurieWeiss.Stochastic.CTMC.paths_cadlag",
+      "path": "CurieWeiss/Stochastic/CTMC/Certified/PathsCadlag.lean",
+      "kind": "theorem",
+      "level_params": [],
+      "type_sha256": "5c8dca33b5ee9701067aaa9094d87fd7abf934ae953780359744b1581cf1540b",
+      "value_sha256": null,
+      "source_sha256": "9459b47ede31ea17333c03eedb041303fce2284802e45b9808c76f228b704f8c",
+      "source_group": "CTMC_identification"
+    }
+  ]
+}

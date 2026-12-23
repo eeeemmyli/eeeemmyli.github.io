@@ -28,19 +28,81 @@ footer{border-top:1px solid #ddd;margin-top:16px;padding-top:16px;color:#5b6570;
 #lean button{font:inherit;border:0;background:none;color:#174c87;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
 #lean button:disabled{cursor:wait}
 #lean small{color:#555}
+section p{margin:10px 0}
+.formula{overflow-x:auto;padding:6px 0}
+details{margin:12px 0}summary:focus-visible,button:focus-visible{outline:2px solid #174c87;outline-offset:4px}
+table{font-size:.92em;width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid #ddd;vertical-align:top}
+pre{background:#f6f7f8;overflow:auto;padding:14px}code{font-size:.85em}
+blockquote{border-left:2px solid #ddd;margin:12px 0;padding-left:18px}
+@media(max-width:600px){.formula{font-size:.84em}tr{display:block;padding:10px 0;border-bottom:1px solid #ddd}td{display:block;border:0;padding:1px}td:first-child{font-weight:bold}thead{display:none}}
 </style>
 </head>
 <body>
 <header class="site-header">
 <a class="site-name" href="../../">Emmy Li</a>
-<nav aria-label="Main navigation"><a href="../../#research">Research</a> · <a href="../../#notes">Notes</a> · <a href="../../#lean">Lean</a> · <a href="../../#talks">Talks</a></nav>
+<nav aria-label="Main navigation"><a href="../../#research">Projects</a> · <a href="../../#notes">Notes</a> · <a href="#lean">Lean</a> · <a href="../../#talks">Talks</a></nav>
 </header>
 <main>
 <h1>The Diffusion-Approximation Crossover for Near-Critical Curie–Weiss Hitting Times</h1>
-<section id="paper-draft" aria-labelledby="paper-draft-title"><h2 id="paper-draft-title">Paper Draft</h2><p style="margin:10px 0 0"><a href="paper-draft.pdf">Paper draft (PDF)</a> <span style="color:#666">[under construction]</span></p></section>
-<section id="lean" aria-labelledby="lean-title"><h2 id="lean-title">Lean</h2>
-<p>The Lean 4 formalization covers all six named results in the paper, including the uniform comparison of mean hitting times and the crossover theorem.</p>
-<p><a href="https://github.com/eeeemmyli/eeeemmyli.github.io/tree/main/research/curie-weiss/_lean">Browse Lean source on GitHub</a> · <button type="button" id="download" hidden>Download full project (ZIP, 18.3 MB)</button></p>
+<p><a href="paper-draft.pdf">Paper draft (PDF)</a> · <a href="#lean">Lean formalization</a> · <a href="#citation">Citation</a></p>
+<section id="paper-draft"><h2 id="results">Results</h2>
+<p>We study the accuracy of diffusion approximations for mean hitting
+times in the near-critical Curie–Weiss model. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+be a positive even integer and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">\beta=1+\delta</annotation></semantics></math>
+the inverse temperature. We compare the magnetization jump process with
+a diffusion constructed by matching its exact
+finite-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+infinitesimal drift and variance.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>J</mi></msub><annotation encoding="application/x-tex">T_J</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>D</mi></msub><annotation encoding="application/x-tex">T_D</annotation></semantics></math>
+denote their respective mean hitting times of zero, starting from the
+same lattice point nearest the negative minimum of the free energy. The
+main results are:</p>
+<p><strong>Uniform comparison (Theorem 2.1).</strong> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>δ</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mn>100</mn></mrow><annotation encoding="application/x-tex">0&lt;\delta\leq 1/100</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><msup><mi>δ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">N\delta^2</annotation></semantics></math>
+sufficiently large, we obtain the uniform estimate</p>
+<p class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>log</mo><mfrac><msub><mi>T</mi><mi>J</mi></msub><msub><mi>T</mi><mi>D</mi></msub></mfrac><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left" style="text-align: left"><mfrac><mn>3</mn><mn>40</mn></mfrac><mi>N</mi><msup><mi>δ</mi><mn>5</mn></msup><mo>−</mo><mfrac><mn>27</mn><mn>200</mn></mfrac><mi>N</mi><msup><mi>δ</mi><mn>6</mn></msup><mo>−</mo><mfrac><mn>3</mn><mn>8</mn></mfrac><msup><mi>δ</mi><mn>4</mn></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>+</mi><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><msup><mi>δ</mi><mn>7</mn></msup><mo>+</mo><msup><mi>δ</mi><mn>5</mn></msup><mo>+</mo><msup><mi>N</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>c</mi><mi>N</mi><msup><mi>δ</mi><mn>2</mn></msup></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\log\frac{T_J}{T_D}
+={}&amp;\frac{3}{40}N\delta^5
+-\frac{27}{200}N\delta^6
+-\frac{3}{8}\delta^4\\
+&amp;+O\left(N\delta^7+\delta^5+N^{-1}+e^{-cN\delta^2}\right).
+\end{aligned}
+</annotation></semantics></math></p>
+<p><strong>Crossover regimes (Corollary 2.2).</strong> As
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">\delta\to0^+</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><msup><mi>δ</mi><mn>2</mn></msup><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">N\delta^2\to\infty</annotation></semantics></math>,</p>
+<p class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>T</mi><mi>J</mi></msub><msub><mi>T</mi><mi>D</mi></msub></mfrac><mo>→</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>N</mi><msup><mi>δ</mi><mn>5</mn></msup><mo>→</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mn>3</mn><mo>ℓ</mo></mrow><mn>40</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>N</mi><msup><mi>δ</mi><mn>5</mn></msup><mo>→</mo><mo>ℓ</mo><mo>∈</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>+</mi><mi>∞</mi><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>N</mi><msup><mi>δ</mi><mn>5</mn></msup><mo>→</mo><mi>∞</mi><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+\frac{T_J}{T_D}\longrightarrow
+\begin{cases}
+1, &amp; N\delta^5\to0,\\
+\exp\left(\frac{3\ell}{40}\right), &amp; N\delta^5\to\ell\in(0,\infty),\\
++\infty, &amp; N\delta^5\to\infty.
+\end{cases}
+</annotation></semantics></math></p>
+<p><strong>Small-signal asymptotics (Corollary 2.3).</strong> In the
+same limit, when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><msup><mi>δ</mi><mn>5</mn></msup><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N\delta^5\to0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>N</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>c</mi><mi>N</mi><msup><mi>δ</mi><mn>2</mn></msup></mrow></msup><mo>=</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><msup><mi>δ</mi><mn>5</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N^{-1}+e^{-cN\delta^2}=o(N\delta^5)</annotation></semantics></math>
+with the same
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+as in Theorem 2.1, we further obtain</p>
+<p class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>T</mi><mi>J</mi></msub><msub><mi>T</mi><mi>D</mi></msub></mfrac><mo>−</mo><mn>1</mn><mo>∼</mo><mfrac><mn>3</mn><mn>40</mn></mfrac><mi>N</mi><msup><mi>δ</mi><mn>5</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{T_J}{T_D}-1\sim\frac{3}{40}N\delta^5.
+</annotation></semantics></math></p>
+</section>
+<section id="lean" aria-labelledby="lean-title"><h2 id="lean-title">Lean formalization</h2>
+<p>The Lean 4 formalization includes machine-checked proofs of the main comparison theorem, its two corollaries, and three intermediate results.</p>
+<p><a href="https://github.com/eeeemmyli/eeeemmyli.github.io/tree/main/research/curie-weiss/_lean">Browse Lean source on GitHub</a> · <a href="https://github.com/eeeemmyli/eeeemmyli.github.io/blob/main/research/curie-weiss/_lean/README.md">README</a> · <button type="button" id="download" hidden>Download full project (ZIP, 18.3 MB)</button></p>
 <small role="status" id="status"></small>
 <script>
 const button = document.getElementById('download');
@@ -69,29 +131,113 @@ button.onclick = async () => {
   } finally { button.disabled = false; }
 };
 </script>
-<details>
-<summary>Correspondence between the paper and Lean</summary>
-<dl>
-<dt><code>thm:uniform-comparison</code></dt>
-<dd><code>CurieWeiss.Stochastic.ActualMFPT.stopped_uniform_comparison_and_small_signal</code></dd>
-<dd><code>CurieWeiss.Stochastic.ActualMFPT.unstopped_uniform_comparison_and_small_signal</code></dd>
-<dd><code>CurieWeiss.Hybrid.Deterministic.uniform_scalar_expansions</code></dd>
-<dt><code>cor:crossover</code></dt>
-<dd><code>CurieWeiss.Stochastic.ActualMFPT.stopped_q25</code></dd>
-<dd><code>CurieWeiss.Stochastic.ActualMFPT.unstopped_q25</code></dd>
-<dt><code>cor:small-signal</code></dt>
-<dd><code>CurieWeiss.Stochastic.ActualMFPT.stopped_uniform_comparison_and_small_signal</code></dd>
-<dd><code>CurieWeiss.Stochastic.ActualMFPT.unstopped_uniform_comparison_and_small_signal</code></dd>
-<dt><code>lem:cw-envelope</code></dt>
-<dd><code>CurieWeiss.Hybrid.Manuscript.manuscript_common_envelopes</code></dd>
-<dt><code>prop:cw-marginal</code></dt>
-<dd><code>CurieWeiss.Hybrid.Manuscript.manuscript_marginal_comparison</code></dd>
-<dt><code>lem:cw-pair</code></dt>
-<dd><code>CurieWeiss.Hybrid.actual_profile_pair</code></dd>
-</dl>
-<p>The mean hitting time identities hold for the prescribed nearest-grid initial states, including ties. The extension to arbitrary real starting points in [−1, 0] is outside the scope of this formalization.</p>
-</details></section>
+<details><summary>From the paper to Lean</summary>
+<p>The following table lists the main results of the paper and their
+corresponding Lean formalizations.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Paper</th>
+<th>Result</th>
+<th>Lean formalization</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Theorem 2.1</td>
+<td>Uniform comparison</td>
+<td><a
+href="https://github.com/eeeemmyli/eeeemmyli.github.io/blob/main/research/curie-weiss/_lean/CurieWeiss/Stochastic/CertifiedCloseout/Main/StoppedUniformComparisonAndSmallSignal.lean">Comparison</a>
+· <a
+href="https://github.com/eeeemmyli/eeeemmyli.github.io/blob/main/research/curie-weiss/_lean/CurieWeiss/Hybrid/Frozen/DeterministicCloseout/UniformScalarExpansions.lean">Scalar
+expansions</a></td>
+</tr>
+<tr class="even">
+<td>Corollary 2.2</td>
+<td>Three crossover regimes</td>
+<td><a
+href="https://github.com/eeeemmyli/eeeemmyli.github.io/blob/main/research/curie-weiss/_lean/CurieWeiss/Stochastic/CertifiedCloseout/Main/StoppedQ25.lean">Stopped</a>
+· <a
+href="https://github.com/eeeemmyli/eeeemmyli.github.io/blob/main/research/curie-weiss/_lean/CurieWeiss/Stochastic/CertifiedCloseout/Main/UnstoppedQ25.lean">Unstopped</a></td>
+</tr>
+<tr class="odd">
+<td>Corollary 2.3</td>
+<td>Small-signal asymptotics</td>
+<td><a
+href="https://github.com/eeeemmyli/eeeemmyli.github.io/blob/main/research/curie-weiss/_lean/CurieWeiss/Stochastic/CertifiedCloseout/Main/StoppedUniformComparisonAndSmallSignal.lean">Comparison
+and small-signal limits</a></td>
+</tr>
+<tr class="even">
+<td>Lemma 4.1</td>
+<td>Uniform potential bounds</td>
+<td><a
+href="https://github.com/eeeemmyli/eeeemmyli.github.io/blob/main/research/curie-weiss/_lean/CurieWeiss/Stochastic/CertifiedCloseout/Manuscript/ManuscriptCommonEnvelopes.lean">Potential
+bounds</a></td>
+</tr>
+<tr class="odd">
+<td>Proposition 5.1</td>
+<td>Comparison of the well and saddle factors</td>
+<td><a
+href="https://github.com/eeeemmyli/eeeemmyli.github.io/blob/main/research/curie-weiss/_lean/CurieWeiss/Stochastic/CertifiedCloseout/Manuscript/ManuscriptMarginalComparison.lean">Marginal
+comparison</a></td>
+</tr>
+<tr class="even">
+<td>Lemma 5.2</td>
+<td>Local profile comparison</td>
+<td><a href="https://github.com/eeeemmyli/eeeemmyli.github.io/blob/main/research/curie-weiss/_lean/CurieWeiss/Hybrid/Frozen/ActualProfilePair.lean">Profile
+comparison</a></td>
+</tr>
+</tbody>
+</table>
+<p>A detailed correspondence between the paper and the Lean declarations
+is available in <a
+href="https://github.com/eeeemmyli/eeeemmyli.github.io/blob/main/research/curie-weiss/_lean/THEOREM_COVERAGE.md">THEOREM_COVERAGE.md</a>.</p>
+</details>
+<details><summary>Scope</summary>
+<p>The formalization includes the stochastic constructions of both
+processes, their exact mean hitting-time representations, and the
+asymptotic comparison of these representations. The diffusion
+hitting-time identity is established for all nearest-grid initial states
+considered in the main results, including ties. The extension to
+arbitrary initial points in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1,0]</annotation></semantics></math>
+is not formalized. Further details are available in <a
+href="https://github.com/eeeemmyli/eeeemmyli.github.io/blob/main/research/curie-weiss/_lean/SCOPE_AND_LIMITATIONS.md">SCOPE_AND_LIMITATIONS.md</a>.</p>
+</details>
+<details><summary>Building and verification</summary>
+<p>The project uses Lean <code>v4.36.0</code> and Mathlib, with
+dependencies pinned in <a
+href="https://github.com/eeeemmyli/eeeemmyli.github.io/blob/main/research/curie-weiss/_lean/lake-manifest.json">lake-manifest.json</a>.</p>
+<p>With the pinned dependencies installed, run the following from the
+Lean project root.</p>
+<pre class="bash"><code>lake build
+lake env lean Examples/MainCrossover.lean</code></pre>
+<p>All 540 modules have been compiled and checked by the Lean kernel.
+The formalization contains no <code>sorry</code>, <code>admit</code>, or
+custom axioms. The 50 selected theorems and one definition depend only
+on the standard axioms <code>propext</code>,
+<code>Classical.choice</code>, and <code>Quot.sound</code>.</p>
+<p>Further details are available in <a
+href="https://github.com/eeeemmyli/eeeemmyli.github.io/blob/main/research/curie-weiss/_lean/VERIFICATION_STATUS.md">VERIFICATION_STATUS.md</a>. The <a
+href="#download">full
+project archive</a> includes the original verification logs and
+manifests.</p>
+<p>The Lean formalization was developed with the assistance of AI coding
+agents.</p>
+</details>
+</section>
+<section id="citation"><h2>Citation</h2>
+<p>If you use this work, please cite the manuscript:</p>
+<blockquote>
+<p>Ruiyu Li. <em>The Diffusion-Approximation Crossover for Near-Critical
+Curie–Weiss Hitting Times</em>. 2026. <a
+href="paper-draft.pdf">PDF</a></p>
+</blockquote>
+</section>
+<section id="license"><h2>License</h2>
+<p>Copyright © 2026 Ruiyu Li. All rights reserved.</p>
+<p>See <a href="https://github.com/eeeemmyli/eeeemmyli.github.io/blob/main/research/curie-weiss/_lean/COPYRIGHT.md">COPYRIGHT.md</a> and <a
+href="https://github.com/eeeemmyli/eeeemmyli.github.io/blob/main/research/curie-weiss/_lean/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</p></section>
 </main>
-<footer><a href="../../#research">← Back to research</a></footer>
-</body>
-</html>
+<footer><a href="../../#research">← Back to Projects</a></footer>
+</body></html>
