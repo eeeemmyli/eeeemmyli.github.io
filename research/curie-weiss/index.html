@@ -21,6 +21,53 @@ footer{border-top:1px solid #ddd;margin-top:16px;padding-top:16px;color:#5b6570;
 @media(max-width:650px){body{margin:28px auto;padding:0 18px;font-size:17px}.site-header{font-size:15px}.site-name{font-size:19px}main{margin-top:25px}}
 @media(max-width:600px){h1{font-size:23.8px}}
 #lean p{margin:10px 0}
+#simulation p{margin:10px 0}
+.sim{max-width:720px;margin:22px auto 0}
+.controls,.params,.scrub,.legend,.times{font:14px/1.4 Arial,sans-serif;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.params{gap:28px;justify-content:center;margin:20px 0 10px}
+.params label{display:flex;align-items:center;gap:7px}
+.params i{font:italic 17px Georgia,serif}
+.sim select,.sim button{font:inherit;color:#263444;background:white;border:1px solid #bfc7d0;border-radius:0;cursor:pointer;padding:5px 9px}
+.sim button:hover,.sim select:hover{background:#f1f4f8}
+.sim button:disabled{opacity:.4}
+.sim :focus-visible{outline:2px solid #24569a;outline-offset:3px}
+.sim input{accent-color:#555;cursor:pointer}
+.figures{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+.sim figure{margin:0;min-width:0}
+.sim figcaption{text-align:center;font:16px Georgia,serif;margin-top:5px}
+.sim canvas{display:block;width:100%}
+#spin{aspect-ratio:1}
+#well{aspect-ratio:1.1}
+#trajectory{height:175px;cursor:crosshair;touch-action:pan-y}
+.legend{justify-content:center;font-size:13px;gap:18px;margin-top:15px}
+.blue{color:#174fa5}
+.red{color:#cb4e37}
+.green{color:#008577}
+.controls{gap:6px;margin:9px 0 14px}
+.controls button{padding:7px 12px;flex:1;white-space:nowrap}
+.controls label{display:flex;align-items:center;gap:5px;white-space:nowrap;padding-left:8px}
+.scrub{display:grid;grid-template-columns:52px 1fr 58px;gap:8px;margin:11px 0;font-size:13px}
+.scrub input{margin:0;width:100%;min-width:0}
+.scrub output{text-align:right;font-variant-numeric:tabular-nums}
+.times{justify-content:center;font:16px Georgia,serif;gap:25px;min-height:22px;margin:2px 0 0}
+#head{text-align:center;font:italic 18px Georgia,serif;margin:20px 0 0}
+.description{margin-top:26px}
+.description p{font-size:17px;line-height:1.65}
+@media(max-width:650px){
+.figures{gap:5px}
+.params{gap:18px}
+.controls button{padding:7px 8px}
+.controls label{padding:5px 0}
+.sim figcaption{font-size:14px}
+.legend{gap:12px;font-size:12px}
+#trajectory{height:165px}
+.description p{font-size:16px}
+}
+@media(max-width:390px){
+.figures{grid-template-columns:1fr}
+#spin{max-width:280px;margin:auto}
+#well{aspect-ratio:1.7}
+}
 </style>
 </head>
 <body>
@@ -34,7 +81,202 @@ footer{border-top:1px solid #ddd;margin-top:16px;padding-top:16px;color:#5b6570;
 <section id="lean" aria-labelledby="lean-title"><h2 id="lean-title">Lean</h2>
 <p>The Lean 4 formalization of this project is available on <a href="https://github.com/eeeemmyli/eeeemmyli.github.io/tree/main/research/curie-weiss/_lean">GitHub</a>.</p>
 </section>
+<section id="simulation" aria-labelledby="simulation-title">
+<h2 id="simulation-title">Simulation</h2>
+<p>This is an interactive simulation of the Curie–Weiss model under continuous-time heat-bath Glauber dynamics. The magnetization starts near the negative equilibrium and evolves until it first reaches zero.</p>
+<div class="sim">
+<div class="params">
+<label><i>N</i> =
+<select id="n">
+<option>40</option><option selected>80</option><option>120</option><option>160</option>
+</select></label>
+<label><i>β</i> =
+<select id="beta">
+<option>1.05</option><option>1.10</option><option>1.15</option><option selected>1.20</option><option>1.25</option>
+</select></label>
+</div>
+<div class="figures">
+<figure>
+<canvas id="spin" aria-label="Spin configuration"></canvas>
+<figcaption>Spin configuration</figcaption>
+</figure>
+<figure>
+<canvas id="well" aria-label="Free energy landscape"></canvas>
+<figcaption>Free energy <i>F</i><sub>β</sub>(<i>m</i>)</figcaption>
+</figure>
+</div>
+<div class="legend">
+<span class="blue" id="minus"></span>
+<span class="red" id="plus"></span>
+<span id="mag"></span>
+</div>
+<div id="head">M<sub>t</sub></div>
+<canvas id="trajectory" aria-label="Magnetization sample path"></canvas>
+<div class="times"><span id="jumpTime" class="blue"></span><span id="diffTime" class="green"></span></div>
+<div class="controls">
+<button id="play">▶ Play</button>
+<button id="reset">Reset</button>
+<button id="next">Step</button>
+<button id="new">New sample</button>
+<label><input type="checkbox" id="diffusion"> Show diffusion</label>
+</div>
+<div class="scrub">
+<label for="time">Time</label>
+<input type="range" id="time" min="0" max="10000" value="0">
+<output id="timeval"></output>
+</div>
+<div class="scrub">
+<label for="speed">Speed</label>
+<input type="range" id="speed" min="-3" max="5" step=".25" value="0">
+<output id="speedval">1×</output>
+</div>
+</div>
+<div class="description">
+<p>Each vertex represents a spin taking values in {−1, +1}. All pairs of spins interact with equal strength. The most recently flipped spin is highlighted in orange.</p>
+<p>The sample path of the magnetization <i>M</i><sub>t</sub> is generated using the Gillespie algorithm. Each spin flip changes the magnetization by ±2/<i>N</i>. The blue point on the free-energy curve tracks (<i>M</i><sub>t</sub>, <i>F</i><sub>β</sub>(<i>M</i><sub>t</sub>)).</p>
+<p>Selecting <i>Show diffusion</i> displays an independent sample path of the diffusion approximation with matching finite-<i>N</i> drift and infinitesimal variance. The diffusion is simulated using the Euler–Maruyama method with time step 0.0025 and reflection at −1.</p>
+<p>Both processes are stopped upon reaching zero or at time 400, whichever occurs first. Diffusion crossings are detected at discrete time steps.</p>
+</div>
+</section>
 </main>
 <footer><a href="../../#research">← Back to research</a></footer>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),blue='#174fa5',red='#d85a41',ink='#203858',muted='#576c86',teal='#008577',grid='#dfe7f0',pi=Math.PI,T=400,dt=.0025;
+let N,B,s,k0,seed=17,events,states,flips,D,tD,tJ,t=0,end=0,running=false,last=0,frame=0,axis;
+function rng(a){return ()=>{a=(a+0x6D2B79F5)|0;let q=Math.imul(a^a>>>15,1|a);q^=q+Math.imul(q^q>>>7,61|q);return (((q^q>>>14)>>>0)+.5)/4294967296}}
+function rates(m){return [N*(1-m)*(1+Math.tanh(B*(m+1/N)))/4,N*(1+m)*(1-Math.tanh(B*(m-1/N)))/4]}
+let topF;
+function generate(){
+ N=+$('n').value;B=+$('beta').value;let lo=1e-7,hi=1;for(let j=0;j<60;j++){let x=(lo+hi)/2;if(Math.tanh(B*x)>x)lo=x;else hi=x}s=(lo+hi)/2;
+ let r=rng(seed),v=rng(seed^0x5376a71),k=k0=Math.round(N*(1-s)/2),a=new Int8Array(N).fill(-1),u=0;
+ for(let j=0;j<k;j++){let i;do{i=Math.floor(v()*N)}while(a[i]==1);a[i]=1}
+ events=[[0,2*k/N-1]];states=[a.slice()];flips=[-1];tJ=Infinity;
+ while(k<N/2){let [p,q]=rates(2*k/N-1);u-=Math.log(r())/(p+q);if(u>T)break;
+ let dir=r()<p/(p+q)?1:-1,i;do{i=Math.floor(v()*N)}while(a[i]===dir);a[i]=dir;k+=dir;flips.push(i);states.push(a.slice());events.push([u,2*k/N-1]);if(k===N/2)tJ=u}
+ topF=Math.max(-F(s)*.8,...events.map(z=>F(z[1])*1.1));
+ D=[[0,events[0][1]]];let x=D[0][1];r=rng(seed^0x37a52f5);tD=Infinity;
+ for(let j=1;j<=T/dt;j++){let [p,q]=rates(x);x+=2/N*((p-q)*dt+Math.sqrt((p+q)*dt)*Math.sqrt(-2*Math.log(r()))*Math.cos(2*pi*r()));if(x< -1)x=-2-x;if(x>=0){tD=j*dt;D.push([tD,0]);break}D.push([j*dt,x])}
+ limit()
+}
+function limit(){end=Math.min(T,$('diffusion').checked?Math.max(tJ,tD):tJ);t=Math.min(t,end)}
+function fmt(m){return m.toFixed(3).replace('-','−')}
+function index(){let i=0,j=events.length;while(j-i>1){let h=(i+j)>>1;if(events[h][0]<=t)i=h;else j=h}return i}
+function surface(id,h){
+ let c=$(id),w=c.clientWidth;h=h||c.clientHeight;let d=Math.min(2,window.devicePixelRatio||1);
+ if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+ let g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return [g,w,h]
+}
+function dot(g,x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,2*pi);g.fill()}
+function line(g,x,y,X,Y,c,w=1){g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+function text(g,x,y,str,c=ink,size=12,align='center',face='Georgia'){g.textAlign=align;g.textBaseline='middle';g.fillStyle=c;g.font=size+'px '+face;g.fillText(str,x,y)}
+function orbit(i){
+ let [g,w,h]=surface('spin'),a=states[i],c=w/2,R=w*.449,r=Math.min(6.6,2.55*R/N);
+ let P=Array.from(a,(_,j)=>[c+R*Math.sin(2*pi*j/N),c-R*Math.cos(2*pi*j/N)]);
+ g.lineCap='round';
+ g.globalAlpha=Math.min(.15,6/N);
+ for(let j=0;j<N;j++)for(let k=j+1;k<N;k++){
+ let [x,y]=P[j],[X,Y]=P[k];
+ line(g,x,y,X,Y,a[j]===a[k]?(a[j]>0?red:blue):'#a0a9b5',.55)
+ }
+ if(i>0){
+ let f=flips[i];g.globalAlpha=.55;
+ for(let j=0;j<N;j++)line(g,...P[f],...P[j],a[f]>0?'#ef9b22':'#285db9',.75)
+ }
+ g.globalAlpha=1;
+ for(let j=0;j<N;j++){
+ let [x,y]=P[j];
+ if(j===flips[i]){dot(g,x,y,r+3.4,'#edab31');dot(g,x,y,r+1.9,'white')}
+ dot(g,x,y,r+.5,'white');dot(g,x,y,r,a[j]>0?red:blue);
+ if(r>3.3){
+ let b=a[j]*r*.57;line(g,x,y+b,x,y-b,'white',1);
+ for(let u of [-1,1])line(g,x,y-b,x+u*r*.35,y-b*.24,'white',.95)
+ }}
+ let count=a.reduce((s,x)=>s+(x>0),0);
+ $('minus').textContent='−1: '+(N-count);
+ $('plus').textContent='+1: '+count;
+ $('mag').textContent='m = '+fmt(events[i][1])
+}
+function F(x){
+ const f=z=>z?z*Math.log(z):0;
+ return (f(1+x)+f(1-x)-B*x*x)/2
+}
+function well(i){
+ let [g,w,h]=surface('well'),m=events[i][1],depth=-F(s),L=18,R=w-16,H=h-29;
+ let X=x=>L+(R-L)*(x+1)/2;
+ let Y=y=>H-(H-20)*(y+depth*1.28)/(topF+depth*1.28);
+ g.save();g.beginPath();g.rect(L,15,R-L,H-15);g.clip();
+ g.setLineDash([3,4]);
+ line(g,L,Y(0),R,Y(0),'#bbb',.9);
+ line(g,X(0),16,X(0),H,'#999',.85);
+ g.setLineDash([]);g.beginPath();
+ for(let j=0;j<=550;j++){let x=-1+2*j/550;g.lineTo(X(x),Y(F(x)))}
+ g.strokeStyle='#2a2a2a';g.lineWidth=1.5;g.stroke();
+ for(let j=Math.max(0,i-8);j<i;j++){
+ let x=events[j][1];g.globalAlpha=.06+.055*(8-i+j);
+ dot(g,X(x),Y(F(x)),2.4,blue)}
+ g.globalAlpha=1;
+ g.setLineDash([3,3]);line(g,X(m),Y(F(m)),X(m),H,blue,.9);g.setLineDash([]);
+ dot(g,X(m),Y(F(m)),6.6,'white');dot(g,X(m),Y(F(m)),5,blue);
+ g.restore();line(g,L,H,R,H,'#777',.7);
+ for(let x of [-1,-.5,0,.5,1]){
+ line(g,X(x),H,X(x),H+4,'#777',.7);
+ text(g,X(x),H+15,String(x).replace('-','−'),'#777',w<230?10:12)}
+ text(g,X(-s),Y(-depth)+13,'−s','#777',11);
+ text(g,X(s),Y(-depth)+13,'s','#777',11)
+}
+function trace(i){
+ let [g,w,h]=surface('trajectory');
+ const L=35,R=w-15,H=h-28;axis=[L,R];
+ let X=x=>L+(R-L)*x/end,Y=y=>15-(H-15)*y;
+ for(let y of [-1,-.5,0]){
+ line(g,L,Y(y),R,Y(y),y===0?'#777':'#e6e6e6',y===0?.85:.65);
+ text(g,L-6,Y(y),String(y).replace('-','−'),'#555',12,'right')}
+ line(g,L,15,L,H,'#777',.75);
+ let ticks=w<470?4:8;
+ for(let j=0;j<=ticks;j++){
+ let u=end*j/ticks;
+ line(g,X(u),H,X(u),H+4,'#777',.75);
+ text(g,X(u),H+15,u.toFixed(end<10?2:1),'#555',11)}
+ function path(A,k,col,jump){
+ g.beginPath();g.moveTo(L,Y(A[0][1]));
+ let stride=jump?1:Math.max(1,Math.floor(k/9000));
+ for(let j=1;j<=k;j+=stride){
+ if(jump)g.lineTo(X(A[j][0]),Y(A[j-1][1]));
+ g.lineTo(X(A[j][0]),Y(A[j][1]))}
+ let x=X(A[k][1]===0?A[k][0]:t),y=Y(A[k][1]);
+ g.lineTo(x,y);g.strokeStyle=col;g.lineWidth=jump?1.35:1;g.stroke();dot(g,x,y,3.7,col)}
+ g.setLineDash([3,3]);line(g,X(t),8,X(t),H,'#aaa',.8);g.setLineDash([]);
+ if($('diffusion').checked)path(D,t>=tD?D.length-1:Math.min(D.length-1,Math.floor(t/dt)),teal,false);
+ path(events,i,blue,true)
+}
+function render(){
+ let i=index();orbit(i);well(i);trace(i);
+ $('time').value=Math.round(10000*t/end);
+ $('timeval').textContent=t.toFixed(2);
+ $('speedval').textContent=Number(Math.pow(2,+$('speed').value).toFixed(2))+'×';
+ $('jumpTime').textContent=t>=tJ?'τⱼ = '+tJ.toFixed(3):t>=T?'τⱼ > 400':'';
+ $('diffTime').textContent=$('diffusion').checked?(t>=tD?'τᴅ ≈ '+tD.toFixed(3):t>=T?'τᴅ > 400':''):'';
+ $('next').disabled=i===events.length-1;
+ $('play').textContent=running?'Ⅱ Pause':t>=end?'▶ Replay':'▶ Play'
+}
+function stop(){running=false;cancelAnimationFrame(frame)}
+function tick(now){if(!running)return;t=Math.min(end,t+Math.min(.1,(now-last)/1000)*4*Math.pow(2,+$('speed').value));last=now;if(t>=end)stop();render();if(running)frame=requestAnimationFrame(tick)}
+function play(){if(t>=end)t=0;running=true;last=performance.now();frame=requestAnimationFrame(tick);render()}
+$('play').onclick=()=>{if(running){stop();render()}else play()};
+$('reset').onclick=()=>{stop();t=0;render()};
+$('next').onclick=()=>{stop();t=events[Math.min(index()+1,events.length-1)][0];render()};
+function fresh(){stop();t=0;generate();render()}
+$('new').onclick=()=>{seed++;fresh();play()};$('n').onchange=$('beta').onchange=fresh;
+$('diffusion').onchange=()=>{limit();if(t>=end)stop();render()};
+function seek(f){stop();t=end*Math.min(1,Math.max(0,f));render()}
+$('time').oninput=()=>seek(+$('time').value/10000);
+function drag(e){seek((e.clientX-$('trajectory').getBoundingClientRect().left-axis[0])/(axis[1]-axis[0]))}
+$('trajectory').onpointerdown=e=>{$('trajectory').setPointerCapture(e.pointerId);drag(e)};
+$('trajectory').onpointermove=e=>{if($('trajectory').hasPointerCapture(e.pointerId))drag(e)};
+$('speed').oninput=render;
+window.addEventListener('resize',render);generate();t=Math.min(47.917,end);render();
+})();
+</script>
 </body>
 </html>
