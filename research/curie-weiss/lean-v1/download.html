@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curie–Weiss Lean project download · Emmy Li</title>
+<style>body{max-width:660px;margin:56px auto;padding:0 24px;font:18px/1.6 Georgia,serif;color:#222}h1{font-size:1.4em;font-weight:400}a,button{color:#174c87}button{font:inherit;cursor:pointer;padding:4px 12px}button:disabled{cursor:wait}code{overflow-wrap:anywhere;font-size:.85em}</style></head><body>
+<main><h1>Curie–Weiss hitting times · Lean 4</h1>
+<p>Full project archive with source files and verification records (ZIP, 18.3 MB).</p>
+<p role="status" id="status">Preparing the download…</p>
+<noscript>Enable JavaScript to assemble and verify the archive.</noscript>
+<button id="download" hidden>Download ZIP</button>
+<p><a href="../#lean">Back to the project</a></p></main>
+<script>
+const button = document.getElementById('download');
+const note = document.getElementById('status');
+button.hidden = false;
+button.onclick = async () => {
+  button.disabled = true;
+  note.textContent = 'Downloading source and verification records…';
+  try {
+    const parts = await Promise.all(Array.from({length:7}, async (_, i) => {
+      const response = await fetch('part' + i + '.bin');
+      if (!response.ok) throw Error();
+      return response.arrayBuffer();
+    }));
+    const zip = new Blob(parts, {type:'application/zip'});
+    const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', await zip.arrayBuffer()));
+    if (Array.from(hash, b => b.toString(16).padStart(2,'0')).join('') !== 'a31fd90c5563b43686340d69e2afa90a08cf0de9181cde1fab3c8c60d773bbe8') throw Error();
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(zip);
+    link.download = 'curie-weiss-stochastic-lean-review-v1.zip';
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+    note.textContent = 'SHA-256 verified. If the download did not start, select Download ZIP.';
+  } catch {
+    note.textContent = 'Could not download and verify the archive. Please retry.';
+  } finally { button.disabled = false; }
+};
+button.click();
+</script>
+</body></html>

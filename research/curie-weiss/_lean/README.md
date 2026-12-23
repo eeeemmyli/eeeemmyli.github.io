@@ -1,6 +1,6 @@
 # Near-critical Curie–Weiss hitting times
 
-**Ruiyu Li** · [Paper draft](https://eeeemmyli.github.io/research/curie-weiss/paper-draft.pdf) · [Project and full archive](https://eeeemmyli.github.io/research/curie-weiss/#lean) · [Main example](Examples/MainCrossover.lean) · [Theorem correspondence](THEOREM_COVERAGE.md)
+**Ruiyu Li** · [Paper draft](https://eeeemmyli.github.io/research/curie-weiss/paper-draft.pdf) · [Download full project (ZIP, 18.3 MB)](https://eeeemmyli.github.io/research/curie-weiss/lean-v1/download.html) · [Main example](Examples/MainCrossover.lean) · [Theorem correspondence](THEOREM_COVERAGE.md)
 
 This repository contains the Lean 4 formalization of the project *The Diffusion-Approximation Crossover for Near-Critical Curie–Weiss Hitting Times*. It includes machine-checked proofs of the main comparison theorem, its two corollaries, and three intermediate results.
 
@@ -71,7 +71,7 @@ lake env lean Examples/MainCrossover.lean
 
 All 540 modules have been compiled and checked by the Lean kernel. The formalization contains no `sorry`, `admit`, or custom axioms. The 50 selected theorems and one definition depend only on the standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
 
-Further details are available in [VERIFICATION_STATUS.md](VERIFICATION_STATUS.md). The [full project archive](https://eeeemmyli.github.io/research/curie-weiss/#lean) includes the original verification logs and manifests.
+Further details are available in [VERIFICATION_STATUS.md](VERIFICATION_STATUS.md). The [full project archive](https://eeeemmyli.github.io/research/curie-weiss/lean-v1/download.html) includes the original verification logs and manifests.
 
 The Lean formalization was developed with the assistance of AI coding agents.
 

@@ -21,13 +21,6 @@ footer{border-top:1px solid #ddd;margin-top:16px;padding-top:16px;color:#5b6570;
 @media(max-width:650px){body{margin:28px auto;padding:0 18px;font-size:17px}.site-header{font-size:15px}.site-name{font-size:19px}main{margin-top:25px}}
 @media(max-width:600px){h1{font-size:23.8px}}
 #lean p{margin:10px 0}
-#lean summary{cursor:pointer;color:#174c87;text-decoration:underline;text-underline-offset:3px}
-#lean dt{font-weight:bold;margin-top:14px}
-#lean dd{margin:3px 0 0 1em;overflow-wrap:anywhere}
-#lean code{font-size:.85em}
-#lean button{font:inherit;border:0;background:none;color:#174c87;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
-#lean button:disabled{cursor:wait}
-#lean small{color:#555}
 </style>
 </head>
 <body>
@@ -40,57 +33,8 @@ footer{border-top:1px solid #ddd;margin-top:16px;padding-top:16px;color:#5b6570;
 <section id="paper-draft" aria-labelledby="paper-draft-title"><h2 id="paper-draft-title">Paper Draft</h2><p style="margin:10px 0 0"><a href="paper-draft.pdf">Paper draft (PDF)</a> <span style="color:#666">[under construction]</span></p></section>
 <section id="lean" aria-labelledby="lean-title"><h2 id="lean-title">Lean</h2>
 <p>The Lean 4 formalization covers all six named results in the paper, including the uniform comparison of mean hitting times and the crossover theorem.</p>
-<p><a href="https://github.com/eeeemmyli/eeeemmyli.github.io/tree/main/research/curie-weiss/_lean">Browse Lean source on GitHub</a> · <button type="button" id="download" hidden>Download full project (ZIP, 18.3 MB)</button></p>
-<small role="status" id="status"></small>
-<script>
-const button = document.getElementById('download');
-const note = document.getElementById('status');
-button.hidden = false;
-button.onclick = async () => {
-  button.disabled = true;
-  note.textContent = 'Downloading source and verification records…';
-  try {
-    const parts = await Promise.all(Array.from({length:7}, async (_, i) => {
-      const response = await fetch('lean-v1/part' + i + '.bin');
-      if (!response.ok) throw Error();
-      return response.arrayBuffer();
-    }));
-    const zip = new Blob(parts, {type:'application/zip'});
-    const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', await zip.arrayBuffer()));
-    if (Array.from(hash, b => b.toString(16).padStart(2,'0')).join('') !== 'a31fd90c5563b43686340d69e2afa90a08cf0de9181cde1fab3c8c60d773bbe8') throw Error();
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(zip);
-    link.download = 'curie-weiss-stochastic-lean-review-v1.zip';
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-    note.textContent = 'SHA-256 verified. Download started.';
-  } catch {
-    note.textContent = 'Could not download and verify the archive. Please retry.';
-  } finally { button.disabled = false; }
-};
-</script>
-<details>
-<summary>Correspondence between the paper and Lean</summary>
-<dl>
-<dt><code>thm:uniform-comparison</code></dt>
-<dd><code>CurieWeiss.Stochastic.ActualMFPT.stopped_uniform_comparison_and_small_signal</code></dd>
-<dd><code>CurieWeiss.Stochastic.ActualMFPT.unstopped_uniform_comparison_and_small_signal</code></dd>
-<dd><code>CurieWeiss.Hybrid.Deterministic.uniform_scalar_expansions</code></dd>
-<dt><code>cor:crossover</code></dt>
-<dd><code>CurieWeiss.Stochastic.ActualMFPT.stopped_q25</code></dd>
-<dd><code>CurieWeiss.Stochastic.ActualMFPT.unstopped_q25</code></dd>
-<dt><code>cor:small-signal</code></dt>
-<dd><code>CurieWeiss.Stochastic.ActualMFPT.stopped_uniform_comparison_and_small_signal</code></dd>
-<dd><code>CurieWeiss.Stochastic.ActualMFPT.unstopped_uniform_comparison_and_small_signal</code></dd>
-<dt><code>lem:cw-envelope</code></dt>
-<dd><code>CurieWeiss.Hybrid.Manuscript.manuscript_common_envelopes</code></dd>
-<dt><code>prop:cw-marginal</code></dt>
-<dd><code>CurieWeiss.Hybrid.Manuscript.manuscript_marginal_comparison</code></dd>
-<dt><code>lem:cw-pair</code></dt>
-<dd><code>CurieWeiss.Hybrid.actual_profile_pair</code></dd>
-</dl>
-<p>The mean hitting time identities hold for the prescribed nearest-grid initial states, including ties. The extension to arbitrary real starting points in [−1, 0] is outside the scope of this formalization.</p>
-</details></section>
+<p><a href="https://github.com/eeeemmyli/eeeemmyli.github.io/tree/main/research/curie-weiss/_lean">GitHub</a></p>
+</section>
 </main>
 <footer><a href="../../#research">← Back to research</a></footer>
 </body>
