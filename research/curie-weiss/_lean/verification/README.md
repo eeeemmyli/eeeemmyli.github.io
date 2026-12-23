@@ -4,7 +4,7 @@ Lean 4 formalization of the project that characterizes the crossover scale for t
 
 [Verification report](FINAL_REPORT.md) · [Verification result](RESULT.json) · [Declarations](declarations.json) · [Source manifest](sources.json)
 
-**Ruiyu Li** · [Paper draft](https://eeeemmyli.github.io/research/curie-weiss/paper-draft.pdf) · [Download full project (ZIP, 18.3 MB)](https://eeeemmyli.github.io/research/curie-weiss/lean-v1/download.html) · [Main example](../Examples/MainCrossover.lean) · [Theorem correspondence](../THEOREM_COVERAGE.md)
+[Paper draft](https://eeeemmyli.github.io/research/curie-weiss/paper-draft.pdf) · [Download full project (ZIP, 18.3 MB)](https://eeeemmyli.github.io/research/curie-weiss/lean-v1/download.html) · [Main example](../Examples/MainCrossover.lean) · [Theorem correspondence](../THEOREM_COVERAGE.md)
 
 The formalization includes machine-checked proofs of the main comparison theorem, its two corollaries, and three intermediate results.
 

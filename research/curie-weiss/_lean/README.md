@@ -1,6 +1,6 @@
 # Near-critical Curie–Weiss hitting times
 
-**Ruiyu Li** · [Paper draft](https://eeeemmyli.github.io/research/curie-weiss/paper-draft.pdf) · [Download full project (ZIP, 18.3 MB)](https://eeeemmyli.github.io/research/curie-weiss/lean-v1/download.html) · [Main example](Examples/MainCrossover.lean) · [Theorem correspondence](THEOREM_COVERAGE.md)
+[Paper draft](https://eeeemmyli.github.io/research/curie-weiss/paper-draft.pdf) · [Download full project (ZIP, 18.3 MB)](https://eeeemmyli.github.io/research/curie-weiss/lean-v1/download.html) · [Main example](Examples/MainCrossover.lean) · [Theorem correspondence](THEOREM_COVERAGE.md)
 
 This repository contains the Lean 4 formalization of the project *The Diffusion-Approximation Crossover for Near-Critical Curie–Weiss Hitting Times*. It includes machine-checked proofs of the main comparison theorem, its two corollaries, and three intermediate results.
 
